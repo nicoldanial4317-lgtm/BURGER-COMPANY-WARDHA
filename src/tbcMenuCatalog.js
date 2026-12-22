@@ -45,17 +45,18 @@ export const TBC_CATEGORIES = [
     name: 'Veg Burgers',
     subtitle: 'Crispy herb, makhani & volcano-inspired veg stacks',
     customizerType: 'burger',
-    image: '/images/veg-burger.svg',
+    image: '/images/veg-rockstar.png',
+    fallbackImage: '/images/veg-burger.svg',
     accent: '#2A9D8F',
     items: [
-      { id: 'veg-rockstar', name: 'Veg Rockstar', priceInr: 59, veg: true, tag: 'Value Hit', description: 'Crispy aloo-herb patty, tangy house mayo & crisp lettuce.' },
+      { id: 'veg-rockstar', name: 'Veg Rockstar', priceInr: 59, veg: true, tag: 'Value Hit', image: '/images/veg-rockstar.png', description: 'Crispy aloo-herb patty, tangy house mayo & crisp lettuce.' },
       { id: 'veg-snacker', name: 'Veg Snacker', priceInr: 89, veg: true, tag: 'Light Bite', description: 'Golden veggie patty with creamy garlic sauce & fresh onion.' },
       { id: 'veg-makhani', name: 'Veg Makhani', priceInr: 109, veg: true, tag: 'Desi Twist', description: 'Rich butter-makhani glaze over crispy veg patty & pickled crunch.' },
       { id: 'punjabi-gabru', name: 'Punjabi Gabru', priceInr: 109, veg: true, tag: 'Bold Spice', description: 'Spiced North Indian masala patty, mint chutney & crispy onions.' },
-      { id: 'korean-king', name: 'Korean King', priceInr: 149, veg: true, tag: 'Trending', description: 'Sweet-spicy gochujang glaze, sesame slaw & double crunch.' },
+      { id: 'korean-king', name: 'Korean King', priceInr: 149, veg: true, tag: 'Trending', image: '/images/korean-king.png', description: 'Sweet-spicy gochujang glaze, sesame slaw & double crunch.' },
       { id: 'mexican-marvel', name: 'Mexican Marvel', priceInr: 159, veg: true, tag: 'Zesty', description: 'Salsa, jalapeños, chipotle drizzle & crispy nacho crunch.' },
-      { id: 'veg-mighty-cheese', name: 'Veg Mighty Cheese', priceInr: 189, veg: true, tag: 'Loaded', description: 'Double-thick veg patty drenched in molten cheese sauce.' },
-      { id: 'tandoori-paneer', name: 'Tandoori Paneer', priceInr: 199, veg: true, tag: 'Chef Special', description: 'Char-grilled smoky tandoori paneer slab, mint mayo & crunchy slaw.' }
+      { id: 'veg-mighty-cheese', name: 'Veg Mighty Cheese', priceInr: 189, veg: true, tag: 'Loaded', image: '/images/cheese-volcano.png', description: 'Double-thick veg patty drenched in molten cheese sauce.' },
+      { id: 'tandoori-paneer', name: 'Tandoori Paneer', priceInr: 199, veg: true, tag: 'Chef Special', image: '/images/tandoori-paneer.png', description: 'Char-grilled smoky tandoori paneer slab, mint mayo & crunchy slaw.' }
     ]
   },
   {
@@ -63,7 +64,8 @@ export const TBC_CATEGORIES = [
     name: 'Cheese Volcano Burgers',
     subtitle: 'Molten cheese erupting with every single bite',
     customizerType: 'burger',
-    image: '/images/volcano-burger.svg',
+    image: '/images/cheese-volcano.png',
+    fallbackImage: '/images/volcano-burger.svg',
     accent: '#F5B700',
     items: [
       { id: 'texas-cheese-volcano', name: 'Texas Cheese Volcano', priceInr: 159, veg: true, tag: 'Bestseller', description: 'Signature smoky BBQ glaze & overflowing warm cheddar volcano.' },
@@ -75,13 +77,14 @@ export const TBC_CATEGORIES = [
     name: 'Non-Veg Burgers',
     subtitle: 'Juicy crispy & char-grilled chicken stacks',
     customizerType: 'burger',
-    image: '/images/nonveg-burger.svg',
+    image: '/images/crispy-chicken.png',
+    fallbackImage: '/images/nonveg-burger.svg',
     accent: '#E63946',
     items: [
-      { id: 'crispy-chicken', name: 'Crispy Chicken', priceInr: 99, veg: false, tag: 'Classic', description: 'Crunchy buttermilk chicken fillet, iceberg lettuce & pepper mayo.' },
+      { id: 'crispy-chicken', name: 'Crispy Chicken', priceInr: 99, veg: false, tag: 'Classic', image: '/images/crispy-chicken.png', description: 'Crunchy buttermilk chicken fillet, iceberg lettuce & pepper mayo.' },
       { id: 'butter-chicken-burger', name: 'Butter Chicken', priceInr: 129, veg: false, tag: 'Desi Hit', description: 'Tender chicken patty coated in velvety makhani butter gravy.' },
       { id: 'fried-chicken-snacker', name: 'Fried Chicken Snacker', priceInr: 139, veg: false, tag: 'Crunch', description: 'Southern-spiced fried fillet, pickles & signature burger sauce.' },
-      { id: 'korean-bbq-chicken', name: 'Korean BBQ Grilled Chicken', priceInr: 189, veg: false, tag: 'Smoky Sweet', description: 'Flame-grilled chicken glazed in sticky Korean BBQ & toasted sesame.' },
+      { id: 'korean-bbq-chicken', name: 'Korean BBQ Grilled Chicken', priceInr: 189, veg: false, tag: 'Smoky Sweet', image: '/images/korean-king.png', description: 'Flame-grilled chicken glazed in sticky Korean BBQ & toasted sesame.' },
       { id: 'tandoori-grilled-chicken', name: 'Tandoori Grilled Chicken', priceInr: 189, veg: false, tag: 'Chargrilled', description: 'Juicy tandoori-marinated chicken breast, mint drizzle & onions.' },
       { id: 'chicken-mighty-cheese', name: 'Chicken Mighty Cheese', priceInr: 199, veg: false, tag: 'Ultimate', description: 'Loaded fried chicken fillet smothered in double cheese melt.' }
     ]
@@ -91,7 +94,8 @@ export const TBC_CATEGORIES = [
     name: 'Crunchos',
     subtitle: 'Shatteringly crisp signature crunch burgers',
     customizerType: 'crunchos',
-    image: '/images/crunchos.svg',
+    image: '/images/cheese-crunchos.png',
+    fallbackImage: '/images/crunchos.svg',
     accent: '#F77F00',
     items: [
       { id: 'mr-crunchos', name: 'Mr. Crunchos', priceInr: 199, veg: true, tag: 'Signature', description: 'Ultra-crispy layered veg crunch patty, tortilla chips & cheese drip.' },
@@ -103,7 +107,8 @@ export const TBC_CATEGORIES = [
     name: 'Pizzas',
     subtitle: 'Hand-stretched crusts with molten mozzarella',
     customizerType: 'pizza',
-    image: '/images/pizza.svg',
+    image: '/images/cheese-burst-pizza.png',
+    fallbackImage: '/images/pizza.svg',
     accent: '#E63946',
     items: [
       { id: 'margherita-pizza', name: 'Margherita Pizza', priceInr: 179, veg: true, tag: 'Classic', description: 'San Marzano style tomato base, fresh mozzarella & basil oil.' },
@@ -118,7 +123,8 @@ export const TBC_CATEGORIES = [
     name: 'Fries',
     subtitle: 'Golden skin-on crunch, served hot',
     customizerType: 'fries',
-    image: '/images/fries.svg',
+    image: '/images/peri-peri-fries.png',
+    fallbackImage: '/images/fries.svg',
     accent: '#F5B700',
     items: [
       {
@@ -164,7 +170,8 @@ export const TBC_CATEGORIES = [
     name: 'Appetizers',
     subtitle: 'Hot shareables straight from the fryer & oven',
     customizerType: 'appetizer',
-    image: '/images/appetizers.svg',
+    image: '/images/appetizers.png',
+    fallbackImage: '/images/appetizers.svg',
     accent: '#E07A5F',
     items: [
       { id: 'pizza-pockets', name: 'Pizza Pockets (3pcs)', priceInr: 119, veg: true, tag: '3 pcs', description: 'Crisp golden parcels stuffed with pizza sauce, corn & mozzarella.' },
@@ -189,7 +196,8 @@ export const TBC_CATEGORIES = [
     name: 'Fried Chicken',
     subtitle: 'Juicy inside, shatter-crisp outside',
     customizerType: 'fried-chicken',
-    image: '/images/fried-chicken.svg',
+    image: '/images/fried-chicken-basket.png',
+    fallbackImage: '/images/fried-chicken.svg',
     accent: '#D62828',
     items: [
       {
@@ -225,7 +233,8 @@ export const TBC_CATEGORIES = [
     name: 'Pastas',
     subtitle: 'Creamy penne bowls baked rich',
     customizerType: 'pasta',
-    image: '/images/pasta.svg',
+    image: '/images/pasta.png',
+    fallbackImage: '/images/pasta.svg',
     accent: '#F4A261',
     items: [
       {
@@ -259,7 +268,8 @@ export const TBC_CATEGORIES = [
     name: 'Sandwiches',
     subtitle: 'Grilled triple-layer toasties',
     customizerType: 'sandwich',
-    image: '/images/sandwich.svg',
+    image: '/images/sandwich.png',
+    fallbackImage: '/images/sandwich.svg',
     accent: '#2A9D8F',
     items: [
       { id: 'veg-cheese-sandwich', name: 'Veg Cheese Sandwich', priceInr: 159, veg: true, tag: 'Classic', description: 'Crunchy cucumber, capsicum, onion & melted cheese.' },
@@ -273,7 +283,8 @@ export const TBC_CATEGORIES = [
     name: 'Momos (5pcs)',
     subtitle: 'Steaming hot or crisp dumplings with fiery chutney',
     customizerType: 'momos',
-    image: '/images/momos.svg',
+    image: '/images/momos.png',
+    fallbackImage: '/images/momos.svg',
     accent: '#E76F51',
     items: [
       { id: 'veg-momos', name: 'Veg Momos (5pcs)', priceInr: 109, veg: true, tag: '5 pcs', description: '5 juicy spiced vegetable dumplings with red chilli dip.' },
@@ -285,7 +296,8 @@ export const TBC_CATEGORIES = [
     name: 'Coolers',
     subtitle: 'Ice-cold sparkling refreshers',
     customizerType: 'drink',
-    image: '/images/coolers.svg',
+    image: '/images/coolers.png',
+    fallbackImage: '/images/coolers.svg',
     accent: '#00B4D8',
     items: [
       { id: 'lit-lemon-iced-tea', name: 'L.I.T Lemon Iced Tea', priceInr: 89, veg: true, tag: 'Chilled', description: 'Crisp brewed tea shaken with zesty lemon & ice.' },
@@ -302,7 +314,8 @@ export const TBC_CATEGORIES = [
     name: 'Injectors',
     subtitle: 'Interactive flavor-shot coolers',
     customizerType: 'drink',
-    image: '/images/injectors.svg',
+    image: '/images/injectors.png',
+    fallbackImage: '/images/injectors.svg',
     accent: '#3A86FF',
     items: [
       { id: 'blue-ocean-injector', name: 'Blue Ocean Injector', priceInr: 159, veg: true, tag: 'Signature', description: 'Citrusy blue curacao fizz with flavor-loaded injector shot.' },
@@ -315,7 +328,8 @@ export const TBC_CATEGORIES = [
     name: 'Cold Coffee',
     subtitle: 'Thick, frothy blended coffee',
     customizerType: 'cold-coffee',
-    image: '/images/cold-coffee.svg',
+    image: '/images/cold-coffee.png',
+    fallbackImage: '/images/cold-coffee.svg',
     accent: '#6F4E37',
     items: [
       { id: 'classic-cold-coffee', name: 'Classic Cold Coffee', priceInr: 129, veg: true, tag: 'Classic', description: 'Rich espresso blend whipped creamy with chilled milk.' },
@@ -327,7 +341,8 @@ export const TBC_CATEGORIES = [
     name: 'Milkshakes',
     subtitle: 'Thick gelato-style shakes (add Whipped Cream +₹29)',
     customizerType: 'milkshake',
-    image: '/images/milkshakes.svg',
+    image: '/images/milkshakes.png',
+    fallbackImage: '/images/milkshakes.svg',
     accent: '#FF4D6D',
     items: [
       { id: 'strawberry-shake', name: 'Strawberry Milkshake', priceInr: 139, veg: true, tag: 'Berry', description: 'Creamy pink strawberry shake spun thick & cold.' },
@@ -341,7 +356,8 @@ export const TBC_CATEGORIES = [
     name: 'Desserts',
     subtitle: 'Warm waffles & cool scoops',
     customizerType: 'dessert',
-    image: '/images/desserts.svg',
+    image: '/images/desserts.png',
+    fallbackImage: '/images/desserts.svg',
     accent: '#9B5DE5',
     items: [
       { id: 'ice-cream-scoop', name: 'Ice Cream Scoop', priceInr: 59, veg: true, tag: 'Cool Treat', description: 'Generous scoop of creamy vanilla bean or chocolate ice cream.' },
@@ -354,7 +370,8 @@ export const TBC_CATEGORIES = [
     name: 'Hot Beverages',
     subtitle: 'Freshly brewed comfort in a cup',
     customizerType: 'drink',
-    image: '/images/hot-coffee.svg',
+    image: '/images/hot-coffee.png',
+    fallbackImage: '/images/hot-coffee.svg',
     accent: '#8D5524',
     items: [
       { id: 'hot-coffee', name: 'Hot Coffee', priceInr: 79, veg: true, tag: 'Fresh Brew', description: 'Steaming frothy cappuccino-style house coffee.' }
@@ -370,7 +387,8 @@ for (const cat of TBC_CATEGORIES) {
       categoryId: cat.id,
       categoryName: cat.name,
       customizerType: cat.customizerType,
-      image: item.image || cat.image
+      image: item.image || cat.image,
+      fallbackImage: item.fallbackImage || cat.fallbackImage
     });
   }
 }

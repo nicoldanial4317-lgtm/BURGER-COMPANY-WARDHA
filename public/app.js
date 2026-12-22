@@ -40,16 +40,37 @@ async function init() {
   registerServiceWorker();
   setupPwaInstallPrompt();
   bindEvents();
-
-  const res = await fetch('/api/menu');
-  state.menu = await res.json();
-  state.activeCategoryId = state.menu.categories?.[0]?.id || '';
-
-  renderCategoryStrip();
-  renderCategoryPills();
-  renderMenuSections();
-  renderCartState();
   setup3dParallax();
+
+  await loadAndRenderMenu();
+}
+
+async function loadAndRenderMenu() {
+  const container = el('menuSectionsContainer');
+  try {
+    const res = await fetch('/api/menu', { cache: 'no-store' });
+    const data = await res.json();
+    if (!res.ok || !Array.isArray(data?.categories)) {
+      throw new Error(data?.error || 'Menu data unavailable.');
+    }
+
+    state.menu = data;
+    state.activeCategoryId = state.menu.categories[0]?.id || '';
+
+    renderCategoryStrip();
+    renderCategoryPills();
+    renderMenuSections();
+    renderCartState();
+  } catch (err) {
+    container.innerHTML = `
+      <div class="empty-menu-state">
+        <p style="margin:0 0 12px">Unable to load menu (${escapeHtml(err.message)}). Make sure the server is running.</p>
+        <button type="button" id="retryMenuBtn" class="tbc-btn tbc-btn-yellow">Retry Loading Menu</button>
+      </div>
+    `;
+    const retryBtn = document.getElementById('retryMenuBtn');
+    if (retryBtn) retryBtn.addEventListener('click', loadAndRenderMenu);
+  }
 }
 
 function parseQrTableParam() {
@@ -66,14 +87,18 @@ function loadSavedCart() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return;
     const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed.cart)) state.cart = parsed.cart;
-    if (!state.tableNumber && parsed.tableNumber) state.tableNumber = parsed.tableNumber;
-    if (parsed.guestName) state.guestName = parsed.guestName;
+    if (Array.isArray(parsed.cart)) {
+      state.cart = parsed.cart.filter(
+        (item) => item && typeof item.itemId === 'string' && Number.isFinite(Number(item.unitPriceInr)) && Number.isInteger(item.quantity) && item.quantity > 0
+      );
+    }
+    if (!state.tableNumber && parsed.tableNumber) state.tableNumber = String(parsed.tableNumber);
+    if (parsed.guestName) state.guestName = String(parsed.guestName);
     if (parsed.orderMode === 'takeaway' && !new URLSearchParams(window.location.search).get('table')) {
       state.orderMode = 'takeaway';
     }
   } catch {
-    // ignore corrupt storage
+    state.cart = [];
   }
 }
 
@@ -91,9 +116,17 @@ function saveCartState() {
 }
 
 function registerServiceWorker() {
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('/sw.js').catch(() => undefined);
-  }
+  if (!('serviceWorker' in navigator)) return;
+  let hadController = Boolean(navigator.serviceWorker.controller);
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (hadController) {
+      loadAndRenderMenu();
+    }
+    hadController = true;
+  });
+  navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' })
+    .then((reg) => reg.update().catch(() => undefined))
+    .catch(() => undefined);
 }
 
 function setupPwaInstallPrompt() {
@@ -203,19 +236,127 @@ function setup3dParallax() {
 }
 
 /* ==================== MENU RENDERING ==================== */
+const PNG_IMAGE_BY_ITEM_ID = {
+  'veg-rockstar': '/images/veg-rockstar.png',
+  'veg-snacker': '/images/veg-rockstar.png',
+  'veg-makhani': '/images/veg-rockstar.png',
+  'punjabi-gabru': '/images/veg-rockstar.png',
+  'mexican-marvel': '/images/veg-rockstar.png',
+  'veg-mighty-cheese': '/images/cheese-volcano.png',
+  'tandoori-paneer': '/images/tandoori-paneer.png',
+  'korean-king': '/images/korean-king.png',
+
+  'texas-cheese-volcano': '/images/cheese-volcano.png',
+  'fiery-cheese-volcano': '/images/cheese-volcano.png',
+
+  'crispy-chicken': '/images/crispy-chicken.png',
+  'butter-chicken-burger': '/images/crispy-chicken.png',
+  'fried-chicken-snacker': '/images/crispy-chicken.png',
+  'korean-bbq-chicken': '/images/korean-king.png',
+  'tandoori-grilled-chicken': '/images/crispy-chicken.png',
+  'chicken-mighty-cheese': '/images/crispy-chicken.png',
+
+  'mr-crunchos': '/images/cheese-crunchos.png',
+  'cheese-chicken-crunchos': '/images/cheese-crunchos.png',
+
+  'margherita-pizza': '/images/cheese-burst-pizza.png',
+  'veg-overloaded-pizza': '/images/cheese-burst-pizza.png',
+  'peppy-paneer-pizza': '/images/cheese-burst-pizza.png',
+  'cheesy-chicken-pizza': '/images/cheese-burst-pizza.png',
+  'tandoori-chicken-pizza': '/images/cheese-burst-pizza.png',
+
+  'salted-fries': '/images/peri-peri-fries.png',
+  'peri-peri-fries': '/images/peri-peri-fries.png',
+  'tbc-cheese-loaded-fries': '/images/peri-peri-fries.png',
+
+  'pizza-pockets': '/images/appetizers.png',
+  'cheese-garlic-breads': '/images/appetizers.png',
+  'chicken-nuggets': '/images/appetizers.png',
+  'onion-rings': '/images/appetizers.png',
+
+  'chicken-popcorn': '/images/fried-chicken-basket.png',
+  'chicken-strips': '/images/fried-chicken-basket.png',
+  'wings-peri-peri': '/images/fried-chicken-basket.png',
+  'wings-korean-bbq': '/images/fried-chicken-basket.png'
+};
+
+const PNG_IMAGE_BY_CATEGORY_ID = {
+  'veg-burgers': '/images/veg-rockstar.png',
+  'cheese-volcano': '/images/cheese-volcano.png',
+  'nonveg-burgers': '/images/crispy-chicken.png',
+  'crunchos': '/images/cheese-crunchos.png',
+  'pizzas': '/images/cheese-burst-pizza.png',
+  'fries': '/images/peri-peri-fries.png',
+  'appetizers': '/images/appetizers.png',
+  'fried-chicken': '/images/fried-chicken-basket.png'
+};
+
+const SVG_FALLBACK_BY_CATEGORY_ID = {
+  'veg-burgers': '/images/veg-burger.svg',
+  'cheese-volcano': '/images/volcano-burger.svg',
+  'nonveg-burgers': '/images/nonveg-burger.svg',
+  'crunchos': '/images/crunchos.svg',
+  'pizzas': '/images/pizza.svg',
+  'fries': '/images/fries.svg',
+  'appetizers': '/images/appetizers.svg',
+  'fried-chicken': '/images/fried-chicken.svg',
+  'pastas': '/images/pasta.svg',
+  'sandwiches': '/images/sandwich.svg',
+  'momos': '/images/momos.svg',
+  'coolers': '/images/coolers.svg',
+  'injectors': '/images/injectors.svg',
+  'cold-coffee': '/images/cold-coffee.svg',
+  'milkshakes': '/images/milkshakes.svg',
+  'desserts': '/images/desserts.svg',
+  'hot-beverages': '/images/hot-coffee.svg'
+};
+
+function resolveDishImage(item, cat) {
+  const fallback =
+    (item && item.fallbackImage) ||
+    (cat && cat.fallbackImage) ||
+    (cat && SVG_FALLBACK_BY_CATEGORY_ID[cat.id]) ||
+    '/images/veg-burger.svg';
+  const mappedPng =
+    (item && PNG_IMAGE_BY_ITEM_ID[item.id]) ||
+    (item && item.image) ||
+    (cat && PNG_IMAGE_BY_CATEGORY_ID[cat.id]) ||
+    (cat && cat.image) ||
+    null;
+  return {
+    src: mappedPng || fallback,
+    fallback
+  };
+}
+
+function attachImageFallback(imgEl) {
+  if (!imgEl) return;
+  imgEl.onerror = () => {
+    const fallback = imgEl.dataset.fallback;
+    imgEl.onerror = null;
+    if (fallback && imgEl.getAttribute('src') !== fallback) {
+      imgEl.src = fallback;
+    }
+  };
+}
+
 function renderCategoryStrip() {
   const strip = el('category3dStrip');
   strip.innerHTML = '';
 
   for (const cat of state.menu.categories) {
+    const { src, fallback } = resolveDishImage(null, cat);
     const card = document.createElement('button');
     card.type = 'button';
     card.className = 'cat-3d-card';
     card.innerHTML = `
-      <img src="${cat.image}" alt="${escapeHtml(cat.name)}" class="cat-3d-img" loading="lazy" />
+      <div class="dish-3d-wrap">
+        <img src="${escapeHtml(src)}" data-fallback="${escapeHtml(fallback)}" alt="${escapeHtml(cat.name)}" class="dish-3d-img cat-3d-img" loading="lazy" />
+      </div>
       <div class="cat-3d-title">${escapeHtml(cat.name)}</div>
       <div class="cat-3d-count">${cat.items.length} items</div>
     `;
+    attachImageFallback(card.querySelector('.dish-3d-img'));
     card.addEventListener('click', () => scrollToCategory(cat.id));
     strip.appendChild(card);
   }
@@ -239,7 +380,11 @@ function renderCategoryPills() {
 function scrollToCategory(catId) {
   state.activeCategoryId = catId;
   document.querySelectorAll('.cat-nav-pill').forEach((p) => {
-    p.classList.toggle('active', p.dataset.cat === catId);
+    const isActive = p.dataset.cat === catId;
+    p.classList.toggle('active', isActive);
+    if (isActive) {
+      p.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
   });
   const target = document.getElementById(`cat-${catId}`);
   if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -289,16 +434,27 @@ function renderMenuSections() {
 
     for (const item of visibleItems) {
       const card = document.createElement('article');
-      card.className = 'food-card';
+      const tagLower = (item.tag || '').toLowerCase();
+      const isHotTag = tagLower === 'bestseller' || tagLower === 'trending';
+      card.className = `food-card${isHotTag ? ' is-featured-card' : ''}`;
       const priceLabel = item.variants
         ? `${formatInr(item.variants[0].priceInr)} – ${formatInr(item.variants[item.variants.length - 1].priceInr)}`
         : formatInr(item.priceInr);
 
+      const tagBadgeText = tagLower === 'bestseller'
+        ? `★ ${item.tag}`
+        : tagLower === 'trending'
+          ? `🔥 ${item.tag}`
+          : item.tag;
+
+      const { src, fallback } = resolveDishImage(item, cat);
+
       card.innerHTML = `
-        <div>
+        <div class="food-card-info">
           <div class="food-card-meta">
-            <span class="veg-indicator${item.veg ? '' : ' is-nonveg'}" title="${item.veg ? 'Veg' : 'Non-Veg'}"></span>
-            ${item.tag ? `<span class="food-tag">${escapeHtml(item.tag)}</span>` : ''}
+            <span class="veg-indicator${item.veg ? '' : ' is-nonveg'}" title="${item.veg ? 'Veg' : 'Non-Veg'}" aria-label="${item.veg ? 'Vegetarian' : 'Non-Vegetarian'}"></span>
+            <span class="diet-word ${item.veg ? 'is-veg' : 'is-nonveg'}">${item.veg ? 'VEG' : 'NON-VEG'}</span>
+            ${item.tag ? `<span class="food-tag${isHotTag ? ' is-hot' : ''}">${escapeHtml(tagBadgeText)}</span>` : ''}
           </div>
           <h4 class="food-name">${escapeHtml(item.name)}</h4>
           <p class="food-desc">${escapeHtml(item.description)}</p>
@@ -308,10 +464,13 @@ function renderMenuSections() {
           </div>
         </div>
         <div class="food-card-visual">
-          <img src="${item.image || cat.image}" alt="${escapeHtml(item.name)}" class="food-cutout-img" loading="lazy" />
+          <div class="dish-3d-wrap">
+            <img src="${escapeHtml(src)}" data-fallback="${escapeHtml(fallback)}" alt="${escapeHtml(item.name)}" class="dish-3d-img food-cutout-img" loading="lazy" />
+          </div>
           <button type="button" class="food-add-pill">+ ADD</button>
         </div>
       `;
+      attachImageFallback(card.querySelector('.dish-3d-img'));
 
       card.addEventListener('pointermove', (e) => {
         const rect = card.getBoundingClientRect();
@@ -354,7 +513,12 @@ function openCustomizerSheet(item, cat) {
     quantity: 1
   };
 
-  el('sheetItemImage').src = item.image || cat.image;
+  const sheetImg = el('sheetItemImage');
+  const { src, fallback } = resolveDishImage(item, cat);
+  sheetImg.dataset.fallback = fallback;
+  attachImageFallback(sheetImg);
+  sheetImg.src = src;
+  sheetImg.alt = item.name;
   el('sheetCategoryName').textContent = cat.name;
   el('sheetItemTitle').textContent = item.name;
   el('sheetItemDesc').textContent = item.description;
@@ -843,4 +1007,8 @@ function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
-init();
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}

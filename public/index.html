@@ -10,7 +10,7 @@
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png" />
   <link rel="apple-touch-icon" href="/images/icon-192.png" />
-  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/styles.css?v=5" />
 </head>
 <body class="tbc-body">
   <!-- TOP STORE BAR -->
@@ -49,8 +49,8 @@
           <a href="tel:+919322122502">📞 93221 22502</a>
         </div>
         <div class="hero-cta-row">
-          <a href="#menuCatalog" class="tbc-btn tbc-btn-yellow">Explore Menu ↓</a>
-          <span class="gst-note-pill">+5% GST on order · Live Kitchen &amp; WhatsApp</span>
+          <a href="#menuCatalog" class="tbc-btn tbc-btn-yellow hero-explore-btn">Explore Menu ↓</a>
+          <span class="gst-note-pill">+5% GST · Kitchen &amp; WhatsApp</span>
         </div>
       </div>
 
@@ -58,7 +58,7 @@
         <div class="hero-glow"></div>
         <div class="floating-chip chip-top">🔥 Freshly Grilled</div>
         <div class="floating-chip chip-bottom">🧀 Cheese Volcano</div>
-        <img src="/images/hero-burger.svg" alt="3D Floating Signature Burger" class="hero-cutout-img" />
+        <img src="/images/cheese-volcano.png" onerror="this.onerror=null;this.src='/images/hero-burger.svg';" alt="3D Floating Signature Burger" class="hero-cutout-img" />
       </div>
     </div>
   </section>
@@ -109,12 +109,18 @@
   </footer>
 
   <!-- STICKY BOTTOM CART BAR -->
-  <div class="sticky-cart-bar hidden" id="stickyCartBar">
+  <div class="sticky-cart-bar hidden" id="stickyCartBar" role="region" aria-label="Shopping cart summary">
     <div class="sticky-cart-info">
-      <div class="cart-count-line"><span id="cartBarCount">0 items</span> · <span id="cartBarMode">Dine-In</span></div>
-      <div class="cart-total-line">Total <strong id="cartBarTotal">₹0</strong> <small>(incl. 5% GST)</small></div>
+      <div class="cart-primary-line">
+        <span id="cartBarCount">0 items</span>
+        <span class="cart-sep" aria-hidden="true">•</span>
+        <strong id="cartBarTotal">₹0</strong>
+      </div>
+      <div class="cart-sub-line">
+        <span id="cartBarMode">Dine-In</span> · incl. 5% GST
+      </div>
     </div>
-    <button type="button" class="tbc-btn tbc-btn-yellow" id="openCartDrawerBtn">
+    <button type="button" class="tbc-btn tbc-btn-yellow cart-view-btn" id="openCartDrawerBtn">
       View Cart →
     </button>
   </div>
@@ -125,7 +131,7 @@
       <div class="sheet-handle"></div>
       <div class="sheet-header">
         <div class="sheet-header-left">
-          <img id="sheetItemImage" src="/images/veg-burger.svg" alt="" class="sheet-thumb" />
+          <img id="sheetItemImage" src="/images/veg-rockstar.png" onerror="this.onerror=null;this.src='/images/veg-burger.svg';" alt="" class="sheet-thumb" />
           <div>
             <div class="sheet-diet-row">
               <span id="sheetDietBadge" class="veg-indicator"></span>
@@ -225,6 +231,6 @@
 
   <div id="toast" class="tbc-toast hidden" role="status" aria-live="polite"></div>
 
-  <script type="module" src="/app.js"></script>
+  <script type="module" src="/app.js?v=5"></script>
 </body>
 </html>

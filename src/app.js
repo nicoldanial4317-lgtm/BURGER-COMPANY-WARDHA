@@ -279,8 +279,8 @@ async function serveStatic(publicDir, requestPath, res, headOnly) {
     const content = await fs.readFile(filePath);
     const ext = path.extname(filePath).toLowerCase();
     const headers = { 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream' };
-    if (safeRelative === 'sw.js') {
-      headers['Cache-Control'] = 'no-cache';
+    if (safeRelative === 'sw.js' || ext === '.html' || ext === '.js' || ext === '.css') {
+      headers['Cache-Control'] = 'no-cache, must-revalidate';
     }
     res.writeHead(200, headers);
     res.end(headOnly ? undefined : content);
