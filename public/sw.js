@@ -1,23 +1,23 @@
-const CACHE_NAME = 'tbc-wardha-v5';
+const CACHE_NAME = 'tbc-wardha-v6';
 
 const APP_SHELL = [
   '/',
   '/index.html',
-  '/styles.css?v=5',
-  '/app.js?v=5',
+  '/styles.css?v=6',
+  '/app.js?v=6',
   '/manifest.json',
   '/images/icon-192.png',
   '/images/icon-512.png',
-  '/images/cheese-volcano.png',
-  '/images/veg-rockstar.png',
+  '/images/volcano-burger.png',
+  '/images/veg-burger.png',
   '/images/tandoori-paneer.png',
   '/images/korean-king.png',
-  '/images/crispy-chicken.png',
-  '/images/cheese-crunchos.png',
-  '/images/cheese-burst-pizza.png',
-  '/images/peri-peri-fries.png',
+  '/images/nonveg-burger.png',
+  '/images/crunchos.png',
+  '/images/pizza.png',
+  '/images/fries.png',
   '/images/appetizers.png',
-  '/images/fried-chicken-basket.png'
+  '/images/fried-chicken.png'
 ];
 
 const FALLBACK_IMAGES = [

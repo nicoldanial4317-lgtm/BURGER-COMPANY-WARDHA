@@ -45,17 +45,17 @@ export const TBC_CATEGORIES = [
     name: 'Veg Burgers',
     subtitle: 'Crispy herb, makhani & volcano-inspired veg stacks',
     customizerType: 'burger',
-    image: '/images/veg-rockstar.png',
+    image: '/images/veg-burger.png',
     fallbackImage: '/images/veg-burger.svg',
     accent: '#2A9D8F',
     items: [
-      { id: 'veg-rockstar', name: 'Veg Rockstar', priceInr: 59, veg: true, tag: 'Value Hit', image: '/images/veg-rockstar.png', description: 'Crispy aloo-herb patty, tangy house mayo & crisp lettuce.' },
+      { id: 'veg-rockstar', name: 'Veg Rockstar', priceInr: 59, veg: true, tag: 'Value Hit', image: '/images/veg-burger.png', description: 'Crispy aloo-herb patty, tangy house mayo & crisp lettuce.' },
       { id: 'veg-snacker', name: 'Veg Snacker', priceInr: 89, veg: true, tag: 'Light Bite', description: 'Golden veggie patty with creamy garlic sauce & fresh onion.' },
       { id: 'veg-makhani', name: 'Veg Makhani', priceInr: 109, veg: true, tag: 'Desi Twist', description: 'Rich butter-makhani glaze over crispy veg patty & pickled crunch.' },
       { id: 'punjabi-gabru', name: 'Punjabi Gabru', priceInr: 109, veg: true, tag: 'Bold Spice', description: 'Spiced North Indian masala patty, mint chutney & crispy onions.' },
       { id: 'korean-king', name: 'Korean King', priceInr: 149, veg: true, tag: 'Trending', image: '/images/korean-king.png', description: 'Sweet-spicy gochujang glaze, sesame slaw & double crunch.' },
       { id: 'mexican-marvel', name: 'Mexican Marvel', priceInr: 159, veg: true, tag: 'Zesty', description: 'Salsa, jalapeños, chipotle drizzle & crispy nacho crunch.' },
-      { id: 'veg-mighty-cheese', name: 'Veg Mighty Cheese', priceInr: 189, veg: true, tag: 'Loaded', image: '/images/cheese-volcano.png', description: 'Double-thick veg patty drenched in molten cheese sauce.' },
+      { id: 'veg-mighty-cheese', name: 'Veg Mighty Cheese', priceInr: 189, veg: true, tag: 'Loaded', image: '/images/volcano-burger.png', description: 'Double-thick veg patty drenched in molten cheese sauce.' },
       { id: 'tandoori-paneer', name: 'Tandoori Paneer', priceInr: 199, veg: true, tag: 'Chef Special', image: '/images/tandoori-paneer.png', description: 'Char-grilled smoky tandoori paneer slab, mint mayo & crunchy slaw.' }
     ]
   },
@@ -64,7 +64,7 @@ export const TBC_CATEGORIES = [
     name: 'Cheese Volcano Burgers',
     subtitle: 'Molten cheese erupting with every single bite',
     customizerType: 'burger',
-    image: '/images/cheese-volcano.png',
+    image: '/images/volcano-burger.png',
     fallbackImage: '/images/volcano-burger.svg',
     accent: '#F5B700',
     items: [
@@ -77,11 +77,11 @@ export const TBC_CATEGORIES = [
     name: 'Non-Veg Burgers',
     subtitle: 'Juicy crispy & char-grilled chicken stacks',
     customizerType: 'burger',
-    image: '/images/crispy-chicken.png',
+    image: '/images/nonveg-burger.png',
     fallbackImage: '/images/nonveg-burger.svg',
     accent: '#E63946',
     items: [
-      { id: 'crispy-chicken', name: 'Crispy Chicken', priceInr: 99, veg: false, tag: 'Classic', image: '/images/crispy-chicken.png', description: 'Crunchy buttermilk chicken fillet, iceberg lettuce & pepper mayo.' },
+      { id: 'crispy-chicken', name: 'Crispy Chicken', priceInr: 99, veg: false, tag: 'Classic', image: '/images/nonveg-burger.png', description: 'Crunchy buttermilk chicken fillet, iceberg lettuce & pepper mayo.' },
       { id: 'butter-chicken-burger', name: 'Butter Chicken', priceInr: 129, veg: false, tag: 'Desi Hit', description: 'Tender chicken patty coated in velvety makhani butter gravy.' },
       { id: 'fried-chicken-snacker', name: 'Fried Chicken Snacker', priceInr: 139, veg: false, tag: 'Crunch', description: 'Southern-spiced fried fillet, pickles & signature burger sauce.' },
       { id: 'korean-bbq-chicken', name: 'Korean BBQ Grilled Chicken', priceInr: 189, veg: false, tag: 'Smoky Sweet', image: '/images/korean-king.png', description: 'Flame-grilled chicken glazed in sticky Korean BBQ & toasted sesame.' },
@@ -94,7 +94,7 @@ export const TBC_CATEGORIES = [
     name: 'Crunchos',
     subtitle: 'Shatteringly crisp signature crunch burgers',
     customizerType: 'crunchos',
-    image: '/images/cheese-crunchos.png',
+    image: '/images/crunchos.png',
     fallbackImage: '/images/crunchos.svg',
     accent: '#F77F00',
     items: [
@@ -107,7 +107,7 @@ export const TBC_CATEGORIES = [
     name: 'Pizzas',
     subtitle: 'Hand-stretched crusts with molten mozzarella',
     customizerType: 'pizza',
-    image: '/images/cheese-burst-pizza.png',
+    image: '/images/pizza.png',
     fallbackImage: '/images/pizza.svg',
     accent: '#E63946',
     items: [
@@ -123,7 +123,7 @@ export const TBC_CATEGORIES = [
     name: 'Fries',
     subtitle: 'Golden skin-on crunch, served hot',
     customizerType: 'fries',
-    image: '/images/peri-peri-fries.png',
+    image: '/images/fries.png',
     fallbackImage: '/images/fries.svg',
     accent: '#F5B700',
     items: [
@@ -196,7 +196,7 @@ export const TBC_CATEGORIES = [
     name: 'Fried Chicken',
     subtitle: 'Juicy inside, shatter-crisp outside',
     customizerType: 'fried-chicken',
-    image: '/images/fried-chicken-basket.png',
+    image: '/images/fried-chicken.png',
     fallbackImage: '/images/fried-chicken.svg',
     accent: '#D62828',
     items: [

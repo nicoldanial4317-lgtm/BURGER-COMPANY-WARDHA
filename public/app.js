@@ -237,58 +237,58 @@ function setup3dParallax() {
 
 /* ==================== MENU RENDERING ==================== */
 const PNG_IMAGE_BY_ITEM_ID = {
-  'veg-rockstar': '/images/veg-rockstar.png',
-  'veg-snacker': '/images/veg-rockstar.png',
-  'veg-makhani': '/images/veg-rockstar.png',
-  'punjabi-gabru': '/images/veg-rockstar.png',
-  'mexican-marvel': '/images/veg-rockstar.png',
-  'veg-mighty-cheese': '/images/cheese-volcano.png',
+  'veg-rockstar': '/images/veg-burger.png',
+  'veg-snacker': '/images/veg-burger.png',
+  'veg-makhani': '/images/veg-burger.png',
+  'punjabi-gabru': '/images/veg-burger.png',
+  'mexican-marvel': '/images/veg-burger.png',
+  'veg-mighty-cheese': '/images/volcano-burger.png',
   'tandoori-paneer': '/images/tandoori-paneer.png',
   'korean-king': '/images/korean-king.png',
 
-  'texas-cheese-volcano': '/images/cheese-volcano.png',
-  'fiery-cheese-volcano': '/images/cheese-volcano.png',
+  'texas-cheese-volcano': '/images/volcano-burger.png',
+  'fiery-cheese-volcano': '/images/volcano-burger.png',
 
-  'crispy-chicken': '/images/crispy-chicken.png',
-  'butter-chicken-burger': '/images/crispy-chicken.png',
-  'fried-chicken-snacker': '/images/crispy-chicken.png',
+  'crispy-chicken': '/images/nonveg-burger.png',
+  'butter-chicken-burger': '/images/nonveg-burger.png',
+  'fried-chicken-snacker': '/images/nonveg-burger.png',
   'korean-bbq-chicken': '/images/korean-king.png',
-  'tandoori-grilled-chicken': '/images/crispy-chicken.png',
-  'chicken-mighty-cheese': '/images/crispy-chicken.png',
+  'tandoori-grilled-chicken': '/images/nonveg-burger.png',
+  'chicken-mighty-cheese': '/images/nonveg-burger.png',
 
-  'mr-crunchos': '/images/cheese-crunchos.png',
-  'cheese-chicken-crunchos': '/images/cheese-crunchos.png',
+  'mr-crunchos': '/images/crunchos.png',
+  'cheese-chicken-crunchos': '/images/crunchos.png',
 
-  'margherita-pizza': '/images/cheese-burst-pizza.png',
-  'veg-overloaded-pizza': '/images/cheese-burst-pizza.png',
-  'peppy-paneer-pizza': '/images/cheese-burst-pizza.png',
-  'cheesy-chicken-pizza': '/images/cheese-burst-pizza.png',
-  'tandoori-chicken-pizza': '/images/cheese-burst-pizza.png',
+  'margherita-pizza': '/images/pizza.png',
+  'veg-overloaded-pizza': '/images/pizza.png',
+  'peppy-paneer-pizza': '/images/pizza.png',
+  'cheesy-chicken-pizza': '/images/pizza.png',
+  'tandoori-chicken-pizza': '/images/pizza.png',
 
-  'salted-fries': '/images/peri-peri-fries.png',
-  'peri-peri-fries': '/images/peri-peri-fries.png',
-  'tbc-cheese-loaded-fries': '/images/peri-peri-fries.png',
+  'salted-fries': '/images/fries.png',
+  'peri-peri-fries': '/images/fries.png',
+  'tbc-cheese-loaded-fries': '/images/fries.png',
 
   'pizza-pockets': '/images/appetizers.png',
   'cheese-garlic-breads': '/images/appetizers.png',
   'chicken-nuggets': '/images/appetizers.png',
   'onion-rings': '/images/appetizers.png',
 
-  'chicken-popcorn': '/images/fried-chicken-basket.png',
-  'chicken-strips': '/images/fried-chicken-basket.png',
-  'wings-peri-peri': '/images/fried-chicken-basket.png',
-  'wings-korean-bbq': '/images/fried-chicken-basket.png'
+  'chicken-popcorn': '/images/fried-chicken.png',
+  'chicken-strips': '/images/fried-chicken.png',
+  'wings-peri-peri': '/images/fried-chicken.png',
+  'wings-korean-bbq': '/images/fried-chicken.png'
 };
 
 const PNG_IMAGE_BY_CATEGORY_ID = {
-  'veg-burgers': '/images/veg-rockstar.png',
-  'cheese-volcano': '/images/cheese-volcano.png',
-  'nonveg-burgers': '/images/crispy-chicken.png',
-  'crunchos': '/images/cheese-crunchos.png',
-  'pizzas': '/images/cheese-burst-pizza.png',
-  'fries': '/images/peri-peri-fries.png',
+  'veg-burgers': '/images/veg-burger.png',
+  'cheese-volcano': '/images/volcano-burger.png',
+  'nonveg-burgers': '/images/nonveg-burger.png',
+  'crunchos': '/images/crunchos.png',
+  'pizzas': '/images/pizza.png',
+  'fries': '/images/fries.png',
   'appetizers': '/images/appetizers.png',
-  'fried-chicken': '/images/fried-chicken-basket.png'
+  'fried-chicken': '/images/fried-chicken.png'
 };
 
 const SVG_FALLBACK_BY_CATEGORY_ID = {
