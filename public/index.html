@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F5B700" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>The Burger Company — Wardha | QR Menu &amp; Instant Order</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png" />
+  <link rel="apple-touch-icon" href="/images/icon-192.png" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="tbc-body">
+  <!-- TOP STORE BAR -->
+  <header class="tbc-header">
+    <div class="tbc-header-inner">
+      <div class="tbc-brand">
+        <div class="tbc-logo-badge" aria-hidden="true">TBC</div>
+        <div>
+          <div class="tbc-brand-name">The Burger Company</div>
+          <div class="tbc-brand-loc">Wardha · Shastri Chowk</div>
+        </div>
+      </div>
+
+      <div class="tbc-header-actions">
+        <button type="button" id="qrTableBadge" class="table-badge-btn" title="Tap to change Table or Takeaway">
+          <span class="pulse-dot"></span>
+          <span id="qrTableBadgeText">Set Table / Takeaway</span>
+        </button>
+        <button type="button" id="installPwaBtn" class="install-btn hidden">Install App</button>
+        <a href="/admin" class="admin-link-btn" title="Kitchen Dashboard">Kitchen</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3D FLOATING HERO -->
+  <section class="tbc-hero" id="heroStage">
+    <div class="tbc-hero-inner">
+      <div class="hero-copy">
+        <span class="hero-eyebrow">QR TABLE ORDERING · WARDHA</span>
+        <h1>BIG BURGERS.<br /><span>ZERO WAIT.</span></h1>
+        <p class="hero-address">
+          N/S Sewagram Petroleum, Near Wardha Railway Station, Shastri Chowk, Wardha 442001
+        </p>
+        <div class="hero-phones">
+          <a href="tel:+919366585338">📞 +91 93665 85338</a>
+          <span>·</span>
+          <a href="tel:+919322122502">📞 93221 22502</a>
+        </div>
+        <div class="hero-cta-row">
+          <a href="#menuCatalog" class="tbc-btn tbc-btn-yellow">Explore Menu ↓</a>
+          <span class="gst-note-pill">+5% GST on order · Live Kitchen &amp; WhatsApp</span>
+        </div>
+      </div>
+
+      <div class="hero-3d-wrap" id="hero3dCard" aria-hidden="true">
+        <div class="hero-glow"></div>
+        <div class="floating-chip chip-top">🔥 Freshly Grilled</div>
+        <div class="floating-chip chip-bottom">🧀 Cheese Volcano</div>
+        <img src="/images/hero-burger.svg" alt="3D Floating Signature Burger" class="hero-cutout-img" />
+      </div>
+    </div>
+  </section>
+
+  <!-- STICKY SEARCH + VEG/NON-VEG FILTER + CATEGORY SCROLLER -->
+  <div class="menu-controls-sticky" id="menuCatalog">
+    <div class="menu-controls-inner">
+      <div class="search-filter-row">
+        <div class="search-box">
+          <span aria-hidden="true">🔍</span>
+          <input id="menuSearchInput" type="search" placeholder="Search burgers, pizzas, fries, shakes…" autocomplete="off" />
+        </div>
+        <div class="diet-pills" role="group" aria-label="Dietary filter">
+          <button type="button" class="diet-pill active" data-diet="all">All</button>
+          <button type="button" class="diet-pill" data-diet="veg"><span class="veg-dot"></span> Veg</button>
+          <button type="button" class="diet-pill" data-diet="nonveg"><span class="nonveg-dot"></span> Non-Veg</button>
+        </div>
+      </div>
+
+      <nav class="category-pills-scroll" id="categoryPillsNav" aria-label="Menu categories"></nav>
+    </div>
+  </div>
+
+  <!-- 3D CATEGORY SPOTLIGHT CAROUSEL -->
+  <section class="spotlight-section">
+    <div class="section-heading">
+      <h2>Tap a Craving</h2>
+      <span>3D Menu Categories</span>
+    </div>
+    <div class="category-3d-strip" id="category3dStrip"></div>
+  </section>
+
+  <!-- FULL MENU SECTIONS -->
+  <main class="tbc-main" id="menuSectionsContainer"></main>
+
+  <!-- STORE FOOTER -->
+  <footer class="tbc-footer">
+    <div class="tbc-footer-inner">
+      <div>
+        <strong>The Burger Company (Wardha)</strong>
+        <p>N/S Sewagram Petroleum, Near Wardha Railway Station, Shastri Chowk, Wardha 442001</p>
+        <p>Order / WhatsApp: <a href="https://wa.me/919366585338" target="_blank" rel="noopener">+91 93665 85338</a> · Call: <a href="tel:+919322122502">9322122502</a></p>
+      </div>
+      <div class="footer-links">
+        <a href="/admin" class="tbc-btn tbc-btn-dark">Open Kitchen Admin (/admin)</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- STICKY BOTTOM CART BAR -->
+  <div class="sticky-cart-bar hidden" id="stickyCartBar">
+    <div class="sticky-cart-info">
+      <div class="cart-count-line"><span id="cartBarCount">0 items</span> · <span id="cartBarMode">Dine-In</span></div>
+      <div class="cart-total-line">Total <strong id="cartBarTotal">₹0</strong> <small>(incl. 5% GST)</small></div>
+    </div>
+    <button type="button" class="tbc-btn tbc-btn-yellow" id="openCartDrawerBtn">
+      View Cart →
+    </button>
+  </div>
+
+  <!-- BOTTOM-SHEET ITEM CUSTOMIZER -->
+  <div class="sheet-backdrop hidden" id="customizerBackdrop" aria-hidden="true">
+    <div class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="sheetItemTitle">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div class="sheet-header-left">
+          <img id="sheetItemImage" src="/images/veg-burger.svg" alt="" class="sheet-thumb" />
+          <div>
+            <div class="sheet-diet-row">
+              <span id="sheetDietBadge" class="veg-indicator"></span>
+              <span id="sheetCategoryName" class="sheet-cat-label"></span>
+            </div>
+            <h3 id="sheetItemTitle">Item Name</h3>
+            <p id="sheetItemDesc" class="sheet-desc"></p>
+          </div>
+        </div>
+        <button type="button" class="sheet-close-btn" id="closeSheetBtn" aria-label="Close customizer">✕</button>
+      </div>
+
+      <div class="sheet-body" id="sheetBody"></div>
+
+      <div class="sheet-footer">
+        <div class="sheet-qty-box">
+          <button type="button" class="qty-step-btn" id="sheetQtyDec">−</button>
+          <span id="sheetQtyVal">1</span>
+          <button type="button" class="qty-step-btn" id="sheetQtyInc">+</button>
+        </div>
+        <button type="button" class="tbc-btn tbc-btn-yellow sheet-add-btn" id="sheetAddToCartBtn">
+          Add to Cart · <span id="sheetLivePrice">₹0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKOUT DRAWER -->
+  <div class="sheet-backdrop hidden" id="checkoutBackdrop" aria-hidden="true">
+    <div class="checkout-drawer" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <div class="drawer-head">
+        <div>
+          <span class="drawer-eyebrow">THE BURGER COMPANY · WARDHA</span>
+          <h2 id="checkoutTitle">Your Order</h2>
+        </div>
+        <button type="button" class="sheet-close-btn" id="closeCheckoutBtn" aria-label="Close cart">✕</button>
+      </div>
+
+      <div class="drawer-body" id="checkoutDrawerBody">
+        <div class="mode-toggle-row" role="radiogroup" aria-label="Order type">
+          <button type="button" class="mode-tab active" id="checkoutModeDineIn" data-mode="dine_in">
+            🍽️ Dine-In (Table)
+          </button>
+          <button type="button" class="mode-tab" id="checkoutModeTakeaway" data-mode="takeaway">
+            🛍️ Takeaway
+          </button>
+        </div>
+
+        <div class="checkout-fields">
+          <div class="field-wrap">
+            <label for="checkoutNameInput">Your Name *</label>
+            <input id="checkoutNameInput" type="text" maxlength="60" placeholder="Enter your name" />
+          </div>
+          <div class="field-wrap" id="checkoutTableWrap">
+            <label for="checkoutTableInput">Table Number *</label>
+            <input id="checkoutTableInput" type="text" maxlength="16" placeholder="e.g. 5" />
+          </div>
+        </div>
+
+        <div class="field-wrap">
+          <label for="checkoutNotesInput">Order Note <span class="muted">(optional)</span></label>
+          <input id="checkoutNotesInput" type="text" maxlength="200" placeholder="Allergies, extra tissues, serve drinks first…" />
+        </div>
+
+        <div class="cart-items-list" id="checkoutCartList"></div>
+
+        <div class="gst-summary-box">
+          <div class="summary-line">
+            <span>Subtotal</span>
+            <span id="checkoutSubtotal">₹0</span>
+          </div>
+          <div class="summary-line">
+            <span>GST (5%)</span>
+            <span id="checkoutGst">₹0</span>
+          </div>
+          <div class="summary-line grand">
+            <span>Grand Total</span>
+            <strong id="checkoutGrandTotal">₹0</strong>
+          </div>
+        </div>
+
+        <div id="checkoutErrorBox" class="checkout-error hidden" role="alert"></div>
+
+        <div id="orderConfirmedBox" class="order-confirmed-box hidden"></div>
+      </div>
+
+      <div class="drawer-footer" id="checkoutFooterActions">
+        <button type="button" class="tbc-btn tbc-btn-yellow full-width" id="placeServerOrderBtn">
+          Place Order (Save to Server &amp; Kitchen)
+        </button>
+        <button type="button" class="tbc-btn tbc-btn-whatsapp full-width" id="sendWhatsappOrderBtn">
+          💬 Send Order on WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="tbc-toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

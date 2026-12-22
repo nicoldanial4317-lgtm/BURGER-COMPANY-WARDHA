@@ -1,0 +1,14 @@
+{
+  "name": "custom-burger-app",
+  "version": "1.0.0",
+  "description": "Custom layered burger ordering app with 'Anything else?' upsells, Square Orders API v2 integration, and live Kitchen Display System (KDS).",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1A1A1A" />
+  <title>Kitchen Dashboard (/admin) — The Burger Company Wardha</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="admin-body">
+  <header class="tbc-header">
+    <div class="tbc-header-inner">
+      <div class="tbc-brand">
+        <div class="tbc-logo-badge" aria-hidden="true">TBC</div>
+        <div>
+          <div class="tbc-brand-name">Kitchen Dashboard</div>
+          <div class="tbc-brand-loc">The Burger Company · Wardha</div>
+        </div>
+      </div>
+
+      <div class="tbc-header-actions">
+        <span class="live-sse-pill" id="sseStatusPill">● Live Sync</span>
+        <button type="button" class="admin-link-btn" id="refreshAdminBtn">Refresh</button>
+        <a href="/" class="tbc-btn tbc-btn-yellow" style="padding:8px 14px;font-size:0.84rem">← Customer Menu</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-shell">
+    <section class="admin-stats-bar" id="adminStatsBar"></section>
+
+    <section class="admin-filter-row" id="adminFilterBar">
+      <button type="button" class="admin-filter-btn active" data-filter="all">All Orders</button>
+      <button type="button" class="admin-filter-btn" data-filter="pending">Pending</button>
+      <button type="button" class="admin-filter-btn" data-filter="preparing">Preparing</button>
+      <button type="button" class="admin-filter-btn" data-filter="ready">Ready</button>
+      <button type="button" class="admin-filter-btn" data-filter="completed">Completed</button>
+    </section>
+
+    <section class="admin-orders-grid" id="adminOrdersGrid"></section>
+  </main>
+
+  <div id="toast" class="tbc-toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/admin.js"></script>
+</body>
+</html>
