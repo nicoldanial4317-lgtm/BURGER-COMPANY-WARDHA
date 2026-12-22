@@ -1,4 +1,5 @@
 import http from 'node:http';
+import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -28,7 +29,8 @@ export async function createApp({
   persistFilePath = null,
   publicDir = DEFAULT_PUBLIC_DIR,
   squareConfig = getSquareConfig(),
-  squareSubmitter = submitOrderToSquare
+  squareSubmitter = submitOrderToSquare,
+  adminPin = (process.env.ADMIN_PIN || '1234').trim()
 } = {}) {
   const store = new OrderStore({ persistFilePath });
   await store.init();
@@ -50,10 +52,6 @@ export async function createApp({
 
       if (pathname === '/api/menu' && req.method === 'GET') {
         return sendJson(res, 200, getPublicMenu());
-      }
-
-      if (pathname === '/api/orders' && req.method === 'GET') {
-        return sendJson(res, 200, { orders: store.list() });
       }
 
       if (pathname === '/api/orders' && req.method === 'POST') {
@@ -93,8 +91,20 @@ export async function createApp({
         return sendJson(res, 201, { order: orderRecord });
       }
 
+      // ==================== KITCHEN / ADMIN PROTECTED ROUTES ====================
+      if (pathname === '/api/orders' && req.method === 'GET') {
+        if (!requireAdminPin(req, url, adminPin, res)) return;
+        return sendJson(res, 200, { orders: store.list() });
+      }
+
+      if (pathname === '/api/admin/sales' && req.method === 'GET') {
+        if (!requireAdminPin(req, url, adminPin, res)) return;
+        return sendJson(res, 200, computeTodaysSales(store.list()));
+      }
+
       const orderMatch = pathname.match(/^\/api\/orders\/([^/]+)$/);
       if (orderMatch && req.method === 'GET') {
+        if (!requireAdminPin(req, url, adminPin, res)) return;
         const order = store.getById(decodeURIComponent(orderMatch[1]));
         if (!order) return sendJson(res, 404, { error: 'Order not found.' });
         return sendJson(res, 200, { order });
@@ -102,6 +112,7 @@ export async function createApp({
 
       const statusMatch = pathname.match(/^\/api\/orders\/([^/]+)\/status$/);
       if (statusMatch && req.method === 'PATCH') {
+        if (!requireAdminPin(req, url, adminPin, res)) return;
         const body = await readJsonBody(req);
         const nextStatus = typeof body?.status === 'string' ? body.status.trim().toLowerCase() : '';
         if (!VALID_KITCHEN_STATUSES.includes(nextStatus)) {
@@ -116,6 +127,7 @@ export async function createApp({
       }
 
       if (pathname === '/api/kitchen/stream' && req.method === 'GET') {
+        if (!requireAdminPin(req, url, adminPin, res, { allowQueryPin: true })) return;
         res.writeHead(200, {
           'Content-Type': 'text/event-stream; charset=utf-8',
           'Cache-Control': 'no-cache, no-transform',
@@ -156,6 +168,86 @@ export async function createApp({
   });
 
   return { server, store, squareConfig };
+}
+
+function extractPinFromRequest(req, url, { allowQueryPin = false } = {}) {
+  const headerPin = req.headers['x-admin-pin'];
+  if (typeof headerPin === 'string' && headerPin.trim()) {
+    return headerPin.trim();
+  }
+  const authHeader = req.headers.authorization;
+  if (typeof authHeader === 'string' && authHeader.toLowerCase().startsWith('bearer ')) {
+    return authHeader.slice(7).trim();
+  }
+  if (allowQueryPin) {
+    const queryPin = url.searchParams.get('pin');
+    if (typeof queryPin === 'string' && queryPin.trim()) {
+      return queryPin.trim();
+    }
+  }
+  return '';
+}
+
+function verifyPinConstantTime(provided, expected) {
+  if (!provided || !expected) return false;
+  const a = Buffer.from(provided, 'utf8');
+  const b = Buffer.from(expected, 'utf8');
+  if (a.length !== b.length) return false;
+  return crypto.timingSafeEqual(a, b);
+}
+
+function requireAdminPin(req, url, adminPin, res, { allowQueryPin = false } = {}) {
+  const provided = extractPinFromRequest(req, url, { allowQueryPin });
+  if (!verifyPinConstantTime(provided, adminPin)) {
+    sendJson(res, 401, { error: 'Unauthorized: valid Kitchen Staff PIN required.' });
+    return false;
+  }
+  return true;
+}
+
+function computeTodaysSales(orders) {
+  const todayKey = new Date().toLocaleDateString('en-CA');
+  const statusCounts = { pending: 0, preparing: 0, ready: 0, completed: 0 };
+  let totalOrders = 0;
+  let subtotalInr = 0;
+  let gstInr = 0;
+  let totalSalesInr = 0;
+
+  for (const order of orders) {
+    const orderDateKey = new Date(order.createdAt).toLocaleDateString('en-CA');
+    if (orderDateKey !== todayKey) continue;
+
+    totalOrders += 1;
+    const rawSubtotal = order.pricing?.subtotalInr
+      ?? ((order.pricing?.burgersSubtotalInr || 0) + (order.pricing?.upsellsSubtotalInr || 0));
+    const rawGst = order.pricing?.gstInr ?? 0;
+    const rawTotal = order.pricing?.totalInr ?? (rawSubtotal + rawGst);
+
+    subtotalInr += Number(rawSubtotal) || 0;
+    gstInr += Number(rawGst) || 0;
+    totalSalesInr += Number(rawTotal) || 0;
+
+    const st = order.kitchenStatus === 'new'
+      ? 'pending'
+      : order.kitchenStatus === 'served'
+        ? 'completed'
+        : order.kitchenStatus;
+    if (st in statusCounts) statusCounts[st] += 1;
+  }
+
+  return {
+    date: todayKey,
+    currency: 'INR',
+    totalOrders,
+    subtotalInr: roundMoney(subtotalInr),
+    gstInr: roundMoney(gstInr),
+    totalSalesInr: roundMoney(totalSalesInr),
+    statusCounts
+  };
+}
+
+function roundMoney(value) {
+  return Math.round(value * 100) / 100;
 }
 
 async function serveStatic(publicDir, requestPath, res, headOnly) {

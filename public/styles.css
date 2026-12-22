@@ -1168,6 +1168,167 @@ body {
 }
 
 /* ==================== ADMIN KITCHEN DASHBOARD (/admin) ==================== */
+.admin-pin-shell {
+  min-height: calc(100vh - 64px);
+  display: grid;
+  place-items: center;
+  padding: 20px 14px;
+}
+
+.pin-card {
+  width: 100%;
+  max-width: 390px;
+  background: linear-gradient(155deg, var(--tbc-dark-2) 0%, #161616 100%);
+  border: 1px solid rgba(245, 183, 0, 0.45);
+  border-radius: 22px;
+  padding: 24px 20px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: center;
+}
+
+.pin-badge {
+  align-self: center;
+  background: rgba(245, 183, 0, 0.16);
+  color: var(--tbc-yellow);
+  border: 1px solid rgba(245, 183, 0, 0.4);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.pin-card h1 {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 900;
+}
+
+.pin-sub {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--tbc-muted);
+  line-height: 1.4;
+}
+
+.pin-input {
+  width: 100%;
+  border: 1.5px solid var(--tbc-border);
+  background: var(--tbc-dark);
+  color: var(--tbc-yellow);
+  border-radius: 14px;
+  padding: 12px;
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: 0.35em;
+  text-align: center;
+  font-family: inherit;
+}
+
+.pin-input:focus {
+  outline: none;
+  border-color: var(--tbc-yellow);
+}
+
+.pin-keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.pin-key {
+  border: 1px solid var(--tbc-border);
+  background: var(--tbc-dark-3);
+  color: #fff;
+  border-radius: 12px;
+  padding: 13px 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.12s ease, transform 0.08s ease;
+}
+
+.pin-key:active {
+  transform: scale(0.96);
+  background: var(--tbc-yellow);
+  color: var(--tbc-dark);
+}
+
+.pin-key-util {
+  font-size: 0.85rem;
+  color: var(--tbc-yellow);
+}
+
+.admin-logout-btn {
+  border: 1px solid rgba(230, 57, 70, 0.55);
+  background: rgba(230, 57, 70, 0.16);
+  color: #fecaca;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.sales-hero-card {
+  background: linear-gradient(135deg, rgba(245, 183, 0, 0.18) 0%, var(--tbc-dark-2) 60%);
+  border: 1px solid rgba(245, 183, 0, 0.45);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 14px;
+}
+
+.sales-hero-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.sales-hero-head h2 {
+  margin: 2px 0 0;
+  font-size: 1.25rem;
+  font-weight: 900;
+}
+
+.sales-grand-val {
+  font-size: 1.9rem;
+  font-weight: 900;
+  color: var(--tbc-yellow);
+}
+
+.sales-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.sales-metric {
+  background: rgba(26, 26, 26, 0.75);
+  border: 1px solid var(--tbc-border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sales-metric span {
+  font-size: 0.74rem;
+  color: var(--tbc-muted);
+  font-weight: 700;
+}
+
+.sales-metric strong {
+  font-size: 1.1rem;
+  color: #fff;
+}
+
 .admin-shell {
   max-width: 1240px;
   margin: 0 auto;

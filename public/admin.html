@@ -21,14 +21,59 @@
       </div>
 
       <div class="tbc-header-actions">
-        <span class="live-sse-pill" id="sseStatusPill">● Live Sync</span>
-        <button type="button" class="admin-link-btn" id="refreshAdminBtn">Refresh</button>
+        <span class="live-sse-pill hidden" id="sseStatusPill">● Live Sync</span>
+        <button type="button" class="admin-link-btn hidden" id="refreshAdminBtn">Refresh</button>
+        <button type="button" class="admin-logout-btn hidden" id="logoutAdminBtn">🔒 Lock / Logout</button>
         <a href="/" class="tbc-btn tbc-btn-yellow" style="padding:8px 14px;font-size:0.84rem">← Customer Menu</a>
       </div>
     </div>
   </header>
 
-  <main class="admin-shell">
+  <!-- KITCHEN STAFF PIN LOCK SCREEN -->
+  <main class="admin-pin-shell" id="adminPinScreen">
+    <form class="pin-card" id="pinLoginForm">
+      <div class="pin-badge">🔐 KITCHEN STAFF ONLY</div>
+      <h1>Enter Kitchen PIN</h1>
+      <p class="pin-sub">Access live table orders, order status controls, and today's sales summary.</p>
+
+      <input
+        id="adminPinInput"
+        type="password"
+        inputmode="numeric"
+        autocomplete="current-password"
+        maxlength="12"
+        class="pin-input"
+        placeholder="••••"
+        aria-label="Kitchen Staff PIN"
+      />
+
+      <div class="pin-keypad" id="pinKeypad" aria-label="Numeric PIN pad">
+        <button type="button" class="pin-key" data-key="1">1</button>
+        <button type="button" class="pin-key" data-key="2">2</button>
+        <button type="button" class="pin-key" data-key="3">3</button>
+        <button type="button" class="pin-key" data-key="4">4</button>
+        <button type="button" class="pin-key" data-key="5">5</button>
+        <button type="button" class="pin-key" data-key="6">6</button>
+        <button type="button" class="pin-key" data-key="7">7</button>
+        <button type="button" class="pin-key" data-key="8">8</button>
+        <button type="button" class="pin-key" data-key="9">9</button>
+        <button type="button" class="pin-key pin-key-util" data-action="clear">Clear</button>
+        <button type="button" class="pin-key" data-key="0">0</button>
+        <button type="button" class="pin-key pin-key-util" data-action="back">⌫</button>
+      </div>
+
+      <div id="pinErrorBox" class="checkout-error hidden" role="alert"></div>
+
+      <button type="submit" class="tbc-btn tbc-btn-yellow full-width" id="pinSubmitBtn">
+        Unlock Kitchen Dashboard
+      </button>
+    </form>
+  </main>
+
+  <!-- UNLOCKED KITCHEN DASHBOARD -->
+  <main class="admin-shell hidden" id="adminDashboard">
+    <section class="sales-hero-card" id="adminSalesSummaryCard"></section>
+
     <section class="admin-stats-bar" id="adminStatsBar"></section>
 
     <section class="admin-filter-row" id="adminFilterBar">

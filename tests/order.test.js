@@ -163,26 +163,48 @@ test('HTTP API flow: menu, create order, kitchen status transitions, and static 
 
     const orderId = created.order.id;
 
-    // 4. Kitchen status transition
+    // 4. Unauthenticated access to admin routes returns 401
+    const unauthList = await fetch(`${baseUrl}/api/orders`);
+    assert.equal(unauthList.status, 401);
+
+    const wrongPinPatch = await fetch(`${baseUrl}/api/orders/${encodeURIComponent(orderId)}/status`, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-admin-pin': '9999'
+      },
+      body: JSON.stringify({ status: 'preparing' })
+    });
+    assert.equal(wrongPinPatch.status, 401);
+
+    // 5. Kitchen status transition with valid default PIN (1234)
     const patchRes = await fetch(`${baseUrl}/api/orders/${encodeURIComponent(orderId)}/status`, {
       method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'x-admin-pin': '1234'
+      },
       body: JSON.stringify({ status: 'preparing' })
     });
     assert.equal(patchRes.status, 200);
     const patched = await patchRes.json();
     assert.equal(patched.order.kitchenStatus, 'preparing');
 
-    // 5. Invalid status returns 400
+    // 6. Invalid status returns 400
     const badPatch = await fetch(`${baseUrl}/api/orders/${encodeURIComponent(orderId)}/status`, {
       method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'x-admin-pin': '1234'
+      },
       body: JSON.stringify({ status: 'burnt' })
     });
     assert.equal(badPatch.status, 400);
 
-    // 6. List orders includes created order
-    const listRes = await fetch(`${baseUrl}/api/orders`);
+    // 7. List orders includes created order when PIN provided
+    const listRes = await fetch(`${baseUrl}/api/orders`, {
+      headers: { 'x-admin-pin': '1234' }
+    });
     assert.equal(listRes.status, 200);
     const listData = await listRes.json();
     assert.equal(listData.orders.length, 1);
@@ -237,21 +259,23 @@ test('TBC Wardha full menu order calculates variants, add-ons, meal combo, and 5
   assert.equal(prepared.squareRequest.order.taxes[0].percentage, '5.0');
 });
 
-test('HTTP API serves TBC Wardha menu, PWA assets, /admin page, and handles TBC order lifecycle', async () => {
+test('HTTP API serves TBC Wardha menu, PWA assets, PIN-protected /admin routes, and Today sales summary', async () => {
   const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'tbc-test-'));
   const persistFilePath = path.join(tmpDir, 'orders.json');
-  const { server } = await createApp({ persistFilePath });
+  const { server } = await createApp({ persistFilePath, adminPin: '5678' });
 
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   const address = server.address();
   const baseUrl = `http://127.0.0.1:${address.port}`;
 
   try {
-    const [menuRes, adminRes, manifestRes, swRes] = await Promise.all([
+    const [menuRes, adminRes, manifestRes, swRes, unauthSales, unauthStream] = await Promise.all([
       fetch(`${baseUrl}/api/menu`),
       fetch(`${baseUrl}/admin`),
       fetch(`${baseUrl}/manifest.json`),
-      fetch(`${baseUrl}/sw.js`)
+      fetch(`${baseUrl}/sw.js`),
+      fetch(`${baseUrl}/api/admin/sales`),
+      fetch(`${baseUrl}/api/kitchen/stream`)
     ]);
 
     assert.equal(menuRes.status, 200);
@@ -262,13 +286,15 @@ test('HTTP API serves TBC Wardha menu, PWA assets, /admin page, and handles TBC 
 
     assert.equal(adminRes.status, 200);
     const adminHtml = await adminRes.text();
-    assert.ok(adminHtml.includes('Kitchen Dashboard'));
+    assert.ok(adminHtml.includes('Enter Kitchen PIN'));
 
     assert.equal(manifestRes.status, 200);
     const manifest = await manifestRes.json();
     assert.equal(manifest.short_name, 'TBC Wardha');
 
     assert.equal(swRes.status, 200);
+    assert.equal(unauthSales.status, 401);
+    assert.equal(unauthStream.status, 401);
 
     const createRes = await fetch(`${baseUrl}/api/orders`, {
       method: 'POST',
@@ -293,13 +319,27 @@ test('HTTP API serves TBC Wardha menu, PWA assets, /admin page, and handles TBC 
     for (const nextStatus of ['preparing', 'ready', 'completed']) {
       const patchRes = await fetch(`${baseUrl}/api/orders/${encodeURIComponent(orderId)}/status`, {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'x-admin-pin': '5678'
+        },
         body: JSON.stringify({ status: nextStatus })
       });
       assert.equal(patchRes.status, 200);
       const patched = await patchRes.json();
       assert.equal(patched.order.kitchenStatus, nextStatus);
     }
+
+    const salesRes = await fetch(`${baseUrl}/api/admin/sales`, {
+      headers: { 'x-admin-pin': '5678' }
+    });
+    assert.equal(salesRes.status, 200);
+    const sales = await salesRes.json();
+    assert.equal(sales.totalOrders, 1);
+    assert.equal(sales.subtotalInr, 477);
+    assert.equal(sales.gstInr, 23.85);
+    assert.equal(sales.totalSalesInr, 500.85);
+    assert.equal(sales.statusCounts.completed, 1);
   } finally {
     await new Promise((resolve) => server.close(resolve));
     await fs.rm(tmpDir, { recursive: true, force: true });

@@ -28,15 +28,18 @@ async function loadEnvFile(envPath) {
 await loadEnvFile(path.join(__dirname, '.env'));
 
 const port = Number(process.env.PORT) || 3000;
+const adminPin = (process.env.ADMIN_PIN || '1234').trim();
 const squareConfig = getSquareConfig(process.env);
 const persistFilePath = path.join(__dirname, 'data', 'orders.json');
 
 const { server } = await createApp({
   persistFilePath,
-  squareConfig
+  squareConfig,
+  adminPin
 });
 
 server.listen(port, () => {
-  console.log(`StackCraft Custom Burger App running at http://localhost:${port}`);
+  console.log(`The Burger Company (Wardha) app running at http://localhost:${port}`);
+  console.log(`Kitchen Dashboard: http://localhost:${port}/admin`);
   console.log(`Square integration mode: ${squareConfig.mode} (Location: ${squareConfig.locationId})`);
 });
