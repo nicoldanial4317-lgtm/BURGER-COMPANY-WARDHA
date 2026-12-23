@@ -397,11 +397,13 @@ function renderCategoryStrip() {
 
   for (const cat of state.menu.categories) {
     const { src, fallback } = resolveDishImage(null, cat);
+    const isHotCat = HOT_STEAM_CATEGORIES.has(cat.id);
     const card = document.createElement('button');
     card.type = 'button';
-    card.className = 'cat-3d-card';
+    card.className = `cat-3d-card${cat.id === state.activeCategoryId ? ' active' : ''}`;
+    card.dataset.cat = cat.id;
     card.innerHTML = `
-      <div class="dish-3d-wrap">
+      <div class="dish-3d-wrap${isHotCat ? ' is-hot-dish' : ''}">
         <img src="${escapeHtml(src)}" data-fallback="${escapeHtml(fallback)}" alt="${escapeHtml(cat.name)}" class="dish-3d-img cat-3d-img" loading="lazy" />
       </div>
       <div class="cat-3d-title">${escapeHtml(cat.name)}</div>
@@ -443,6 +445,9 @@ function scrollToCategory(catId) {
     if (isActive) {
       p.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
     }
+  });
+  document.querySelectorAll('.cat-3d-card').forEach((c) => {
+    c.classList.toggle('active', c.dataset.cat === catId);
   });
   const target = document.getElementById(`cat-${catId}`);
   if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });

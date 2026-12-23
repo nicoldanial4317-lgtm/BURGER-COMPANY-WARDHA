@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0b0e14" />
+  <meta name="theme-color" content="#0b111a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>The Burger Company — Wardha | QR Menu &amp; Instant Order</title>
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png" />
   <link rel="apple-touch-icon" href="/images/icon-192.png" />
-  <link rel="stylesheet" href="/styles.css?v=8" />
+  <link rel="stylesheet" href="/styles.css?v=9" />
 </head>
 <body class="tbc-body">
   <!-- STICKY GLASSMORPHIC NAVBAR -->
@@ -53,8 +53,24 @@
     </div>
   </header>
 
-  <!-- DARK CINEMATIC HERO + FLOATING 3D BURGER & SMOKEY STEAM -->
+  <!-- FUNKY STREET-ART HERO + FLOATING 3D BURGER & SMOKEY STEAM -->
   <section class="tbc-hero" id="heroStage">
+    <!-- Decorative Street-Art Lightning & Arrow Accents -->
+    <div class="hero-street-art" aria-hidden="true">
+      <svg class="graffiti-svg graffiti-bolt-left" viewBox="0 0 80 120" fill="none">
+        <path d="M46 6L14 62h24L24 114l42-64H42L46 6z" stroke="#38bdf8" stroke-width="4" stroke-linejoin="round" />
+      </svg>
+      <svg class="graffiti-svg graffiti-arrow-top" viewBox="0 0 120 70" fill="none">
+        <path d="M10 50C32 18 68 16 102 34M86 18l20 18-24 10" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <svg class="graffiti-svg graffiti-bolt-right" viewBox="0 0 80 120" fill="none">
+        <path d="M46 6L14 62h24L24 114l42-64H42L46 6z" stroke="#ff5a1f" stroke-width="4" stroke-linejoin="round" />
+      </svg>
+      <svg class="graffiti-svg graffiti-burst-bottom" viewBox="0 0 140 90" fill="none">
+        <path d="M14 74L38 44l18 20L92 22l14 26 22-18" stroke="#ff5a1f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </div>
+
     <div class="tbc-hero-inner">
       <div class="hero-copy">
         <span class="hero-eyebrow">🍔 QR TABLE ORDERING • WARDHA • SHASTRI CHOWK</span>
@@ -67,7 +83,7 @@
         </p>
         <div class="hero-cta-row">
           <a href="#menuCatalog" class="tbc-btn tbc-btn-orange hero-explore-btn">Explore Menu →</a>
-          <button type="button" id="heroWhatsappBtn" class="tbc-btn tbc-btn-whatsapp-outline">
+          <button type="button" id="heroWhatsappBtn" class="tbc-btn tbc-btn-whatsapp-solid">
             💬 Order on WhatsApp
           </button>
         </div>
@@ -105,14 +121,9 @@
         <!-- Main 3D Floating Burger PNG -->
         <img src="/images/volcano-burger.png" onerror="this.onerror=null;this.src='/images/hero-burger.svg';" alt="3D Floating Texas Cheese Volcano Burger" class="hero-cutout-img" />
 
-        <!-- Floating Best-Seller Glassmorphic Card -->
+        <!-- Bottom-Right Glassmorphic Cheese Volcano Badge -->
         <button type="button" class="hero-bestseller-card" id="heroBestSellerBtn">
-          <div class="bestseller-kicker">🔥 Best Seller:</div>
-          <div class="bestseller-title">Texas Cheese Volcano</div>
-          <div class="bestseller-meta">
-            <span class="bestseller-price">₹159</span>
-            <span class="bestseller-rating">⭐ 4.9</span>
-          </div>
+          <span>🔥 Cheese Volcano</span>
         </button>
       </div>
     </div>
@@ -288,6 +299,6 @@
 
   <div id="toast" class="tbc-toast hidden" role="status" aria-live="polite"></div>
 
-  <script type="module" src="/app.js?v=8"></script>
+  <script type="module" src="/app.js?v=9"></script>
 </body>
 </html>

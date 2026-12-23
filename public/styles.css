@@ -1,22 +1,23 @@
 :root {
-  --tbc-orange: #f97316;
-  --tbc-amber: #f59e0b;
+  --tbc-orange: #ff5e1a;
+  --tbc-amber: #ff9f1c;
   --tbc-gold: #fbbf24;
-  --tbc-yellow: #f59e0b;
+  --tbc-cyan: #38bdf8;
+  --tbc-yellow: #ff9f1c;
   --tbc-yellow-hot: #fbbf24;
-  --tbc-orange-grad: linear-gradient(135deg, #f97316 0%, #ea580c 52%, #f59e0b 100%);
-  --tbc-pill-grad: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
-  --tbc-dark: #0b0e14;
-  --tbc-dark-2: #151922;
-  --tbc-dark-3: #1c2230;
-  --tbc-glass: rgba(20, 24, 34, 0.78);
+  --tbc-orange-grad: linear-gradient(135deg, #ff5e1a, #e63900);
+  --tbc-pill-grad: linear-gradient(135deg, #ff5e1a, #d93800);
+  --tbc-dark: #0b111a;
+  --tbc-dark-2: #141e2e;
+  --tbc-dark-3: #1b283d;
+  --tbc-glass: rgba(17, 25, 38, 0.82);
   --tbc-red: #ef4444;
-  --tbc-green: #22c55e;
+  --tbc-green: #16a34a;
   --tbc-cream: #f8fafc;
-  --tbc-border: rgba(255, 255, 255, 0.1);
+  --tbc-border: rgba(125, 200, 245, 0.22);
   --tbc-muted: #94a3b8;
   --radius: 18px;
-  --shadow-lg: 0 22px 48px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 22px 48px rgba(0, 0, 0, 0.62);
   font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
@@ -30,16 +31,44 @@ html {
 }
 
 body {
+  position: relative;
   margin: 0;
   background:
-    radial-gradient(circle at 78% 12%, rgba(249, 115, 22, 0.11), transparent 44%),
-    radial-gradient(circle at 12% 45%, rgba(245, 158, 11, 0.06), transparent 42%),
-    linear-gradient(180deg, #0b0e14 0%, #10141d 50%, #0b0e14 100%);
+    radial-gradient(circle at 86% 14%, rgba(255, 90, 20, 0.14), transparent 44%),
+    radial-gradient(circle at 12% 28%, rgba(40, 180, 255, 0.1), transparent 44%),
+    radial-gradient(circle at 88% 72%, rgba(40, 180, 255, 0.08), transparent 42%),
+    radial-gradient(circle at 14% 84%, rgba(255, 90, 20, 0.12), transparent 46%),
+    linear-gradient(160deg, #0b111a 0%, #101927 48%, #141e2e 100%);
   background-attachment: fixed;
   color: var(--tbc-cream);
   min-height: 100vh;
   overflow-x: hidden;
   padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Subtle diagonal grid + halftone dot street-art texture */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(rgba(125, 200, 245, 0.08) 1px, transparent 1px),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.022) 0px,
+      rgba(255, 255, 255, 0.022) 1px,
+      transparent 1px,
+      transparent 22px
+    );
+  background-size: 18px 18px, 32px 32px;
+  opacity: 0.72;
+}
+
+body > * {
+  position: relative;
+  z-index: 1;
 }
 
 .hidden {
@@ -51,11 +80,11 @@ body {
   position: sticky;
   top: 0;
   z-index: 45;
-  background: rgba(11, 14, 20, 0.82);
+  background: rgba(11, 17, 26, 0.86);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  border-bottom: 1px solid rgba(125, 200, 245, 0.18);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.42);
 }
 
 .tbc-header-inner {
@@ -272,15 +301,16 @@ body {
   box-shadow: 0 12px 30px rgba(249, 115, 22, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.32);
 }
 
-.tbc-btn-whatsapp-outline {
-  background: rgba(16, 42, 32, 0.55);
-  color: #e2fbe9;
-  border: 1.5px solid #22c55e;
-  box-shadow: 0 6px 20px rgba(34, 197, 94, 0.15);
+.tbc-btn-whatsapp-solid {
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+  color: #ffffff;
+  border: 1px solid rgba(134, 239, 172, 0.38);
+  box-shadow: 0 8px 22px rgba(22, 163, 74, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
-.tbc-btn-whatsapp-outline:hover {
-  background: rgba(34, 197, 94, 0.16);
+.tbc-btn-whatsapp-solid:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 12px 26px rgba(22, 163, 74, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.32);
 }
 
 .tbc-btn-dark {
@@ -303,19 +333,67 @@ body {
   width: 100%;
 }
 
-/* ==================== DARK CINEMATIC HERO + FLOATING FOOD ==================== */
+/* ==================== STREET-ART HERO + FLOATING FOOD ==================== */
 .tbc-hero {
   position: relative;
   background:
-    radial-gradient(circle at 75% 48%, rgba(249, 115, 22, 0.28) 0%, rgba(245, 158, 11, 0.14) 36%, transparent 62%),
-    radial-gradient(circle at 18% 85%, rgba(245, 158, 11, 0.1), transparent 46%),
-    linear-gradient(135deg, #0b0e14 0%, #151922 65%, #0d1017 100%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    radial-gradient(circle at 76% 48%, rgba(255, 90, 20, 0.26) 0%, rgba(255, 159, 28, 0.12) 38%, transparent 64%),
+    radial-gradient(circle at 16% 24%, rgba(56, 189, 248, 0.14) 0%, transparent 48%),
+    linear-gradient(135deg, rgba(11, 17, 26, 0.96) 0%, rgba(20, 30, 46, 0.92) 60%, rgba(11, 17, 26, 0.96) 100%);
+  border-bottom: 1px solid rgba(125, 200, 245, 0.2);
   padding: 34px 16px 42px;
   overflow: hidden;
 }
 
+/* Decorative Street-Art Lightning & Arrows */
+.hero-street-art {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.graffiti-svg {
+  position: absolute;
+  opacity: 0.24;
+  filter: drop-shadow(0 0 12px currentColor);
+}
+
+.graffiti-bolt-left {
+  width: 68px;
+  top: 16%;
+  left: 3%;
+  color: #38bdf8;
+  transform: rotate(-14deg);
+}
+
+.graffiti-arrow-top {
+  width: 110px;
+  top: 8%;
+  left: 14%;
+  color: #38bdf8;
+}
+
+.graffiti-bolt-right {
+  width: 62px;
+  top: 12%;
+  right: 8%;
+  color: #ff5a1f;
+  transform: rotate(16deg);
+}
+
+.graffiti-burst-bottom {
+  width: 128px;
+  bottom: 8%;
+  right: 3%;
+  color: #ff5a1f;
+  opacity: 0.2;
+}
+
 .tbc-hero-inner {
+  position: relative;
+  z-index: 1;
   max-width: 1240px;
   margin: 0 auto;
   display: grid;
@@ -328,9 +406,9 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(245, 158, 11, 0.12);
-  color: #fbbf24;
-  border: 1px solid rgba(245, 158, 11, 0.38);
+  background: rgba(17, 25, 38, 0.82);
+  color: #bae6fd;
+  border: 1px solid rgba(56, 189, 248, 0.35);
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.07em;
@@ -341,18 +419,19 @@ body {
 
 .hero-copy h1 {
   margin: 0 0 14px;
-  font-size: clamp(2.35rem, 5.5vw, 3.9rem);
+  font-size: clamp(2.4rem, 5.6vw, 4rem);
   font-weight: 900;
-  line-height: 0.98;
+  line-height: 0.96;
   letter-spacing: -0.03em;
-  color: #f8fafc;
+  color: #ffffff;
 }
 
 .hero-headline-accent {
-  background: linear-gradient(90deg, #f59e0b 0%, #fbbf24 52%, #f97316 100%);
+  background: linear-gradient(90deg, #ff5e1a 0%, #ff9f1c 50%, #fbbf24 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  filter: drop-shadow(0 4px 20px rgba(255, 94, 26, 0.42));
 }
 
 .hero-subtitle-lead {
@@ -585,61 +664,35 @@ body {
   }
 }
 
-/* Floating Glassmorphic Best Seller Card */
+/* Bottom-Right Glassmorphic Cheese Volcano Badge */
 .hero-bestseller-card {
   position: absolute;
-  bottom: 18px;
-  left: 10px;
+  bottom: 16px;
+  right: 12px;
   z-index: 4;
-  text-align: left;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   cursor: pointer;
-  background: rgba(15, 19, 28, 0.82);
+  background: rgba(17, 25, 38, 0.82);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 14px;
-  padding: 10px 14px;
-  min-width: 196px;
-  color: #f8fafc;
+  border: 1px solid rgba(125, 200, 245, 0.28);
+  border-radius: 999px;
+  padding: 9px 16px;
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 800;
   font-family: inherit;
-  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.55), 0 0 18px rgba(249, 115, 22, 0.16);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55), 0 0 20px rgba(255, 94, 26, 0.22);
   transform: translate3d(0, 0, 56px);
   animation: tbcChipFloat 3.8s ease-in-out infinite;
-  transition: border-color 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .hero-bestseller-card:hover {
-  border-color: rgba(249, 115, 22, 0.65);
-}
-
-.bestseller-kicker {
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: #fbbf24;
-  margin-bottom: 2px;
-}
-
-.bestseller-title {
-  font-size: 0.88rem;
-  font-weight: 800;
-  color: #f8fafc;
-  margin-bottom: 5px;
-}
-
-.bestseller-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 0.8rem;
-  font-weight: 800;
-}
-
-.bestseller-price {
-  color: #fbbf24;
-}
-
-.bestseller-rating {
-  color: #f8fafc;
+  border-color: rgba(255, 94, 26, 0.72);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.6), 0 0 24px rgba(255, 94, 26, 0.36);
 }
 
 @keyframes tbcChipFloat {
@@ -652,11 +705,11 @@ body {
   position: sticky;
   top: 61px;
   z-index: 38;
-  background: rgba(11, 14, 20, 0.88);
+  background: rgba(11, 17, 26, 0.88);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
+  border-bottom: 1px solid rgba(125, 200, 245, 0.18);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
 }
 
 .menu-controls-inner {
@@ -669,11 +722,11 @@ body {
 }
 
 .category-bar-shell {
-  background: rgba(20, 24, 34, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(17, 25, 38, 0.85);
+  border: 1px solid rgba(125, 200, 245, 0.22);
   border-radius: 999px;
   padding: 6px 8px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 26px rgba(0, 0, 0, 0.35);
+  box-shadow: inset 0 1px 0 rgba(125, 200, 245, 0.08), 0 10px 26px rgba(0, 0, 0, 0.38);
 }
 
 .category-pills-scroll {
@@ -691,8 +744,8 @@ body {
 }
 
 .cat-nav-pill {
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(28, 34, 48, 0.72);
+  border: 1px solid rgba(125, 200, 245, 0.16);
+  background: rgba(20, 30, 46, 0.78);
   color: #e2e8f0;
   white-space: nowrap;
   padding: 6px 14px 6px 8px;
@@ -710,16 +763,16 @@ body {
 }
 
 .cat-nav-pill:hover {
-  border-color: rgba(249, 115, 22, 0.55);
+  border-color: rgba(255, 94, 26, 0.6);
   color: #ffffff;
 }
 
 .cat-nav-pill.active {
-  background: var(--tbc-pill-grad);
-  border-color: rgba(251, 191, 36, 0.7);
-  color: #0b0e14;
+  background: linear-gradient(135deg, #ff5e1a, #d93800);
+  border-color: rgba(255, 166, 120, 0.55);
+  color: #ffffff;
   font-weight: 800;
-  box-shadow: 0 4px 18px rgba(249, 115, 22, 0.42);
+  box-shadow: 0 4px 18px rgba(255, 94, 26, 0.45);
 }
 
 .cat-pill-thumb-wrap {
@@ -806,8 +859,8 @@ body {
 }
 
 .diet-pill.active {
-  background: var(--tbc-pill-grad);
-  color: #0b0e14;
+  background: linear-gradient(135deg, #ff5e1a, #d93800);
+  color: #ffffff;
   font-weight: 800;
 }
 
@@ -864,24 +917,25 @@ body {
 
 .cat-3d-card {
   flex: 0 0 132px;
-  background: var(--tbc-glass);
+  background: rgba(17, 25, 38, 0.82);
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(125, 200, 245, 0.22);
   border-radius: 18px;
   padding: 12px 10px;
   text-align: center;
   cursor: pointer;
   color: var(--tbc-cream);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 24px rgba(0, 0, 0, 0.4);
+  box-shadow: inset 0 1px 0 rgba(125, 200, 245, 0.08), 0 10px 24px rgba(0, 0, 0, 0.42);
   transform-style: preserve-3d;
   transition: transform 0.22s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+.cat-3d-card.active,
 .cat-3d-card:hover,
 .cat-3d-card:active {
   transform: translateY(-6px) rotateX(6deg) rotateY(-4deg);
-  border-color: rgba(249, 115, 22, 0.55);
-  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.55), 0 0 22px rgba(249, 115, 22, 0.22);
+  border-color: rgba(255, 94, 26, 0.7);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.55), 0 0 24px rgba(255, 90, 20, 0.26);
 }
 
 .cat-3d-card .dish-3d-wrap {
@@ -1085,10 +1139,10 @@ body {
 
 .food-card {
   position: relative;
-  background: rgba(20, 24, 34, 0.82);
+  background: rgba(17, 25, 38, 0.82);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(125, 200, 245, 0.22);
   border-radius: 18px;
   padding: 16px;
   display: grid;
@@ -1100,21 +1154,21 @@ body {
   --rx: 0deg;
   --ry: 0deg;
   transform: rotateX(var(--rx)) rotateY(var(--ry));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 12px 28px rgba(0, 0, 0, 0.42);
+  box-shadow: inset 0 1px 0 rgba(125, 200, 245, 0.08), 0 12px 28px rgba(0, 0, 0, 0.45);
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .food-card.is-featured-card {
-  border-color: rgba(245, 158, 11, 0.3);
+  border-color: rgba(255, 159, 28, 0.34);
 }
 
 .food-card:hover {
-  transform: rotateX(var(--rx)) rotateY(var(--ry)) translateY(-4px);
-  border-color: rgba(249, 115, 22, 0.58);
+  transform: rotateX(var(--rx)) rotateY(var(--ry)) translateY(-5px);
+  border-color: rgba(255, 94, 26, 0.68);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.09),
-    0 18px 36px rgba(0, 0, 0, 0.58),
-    0 0 24px rgba(249, 115, 22, 0.16);
+    inset 0 1px 0 rgba(255, 159, 28, 0.14),
+    0 18px 36px rgba(0, 0, 0, 0.6),
+    0 0 26px rgba(255, 90, 20, 0.22);
 }
 
 .food-card:active {
@@ -1257,7 +1311,7 @@ body {
 .food-add-pill {
   min-height: 36px;
   border: 0;
-  background: var(--tbc-orange-grad);
+  background: linear-gradient(135deg, #ff5e1a, #d93800);
   color: #ffffff;
   font-weight: 900;
   font-size: 0.8rem;
@@ -1266,7 +1320,7 @@ body {
   border-radius: 10px;
   cursor: pointer;
   white-space: nowrap;
-  box-shadow: 0 6px 16px rgba(249, 115, 22, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  box-shadow: 0 6px 18px rgba(255, 94, 26, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.25);
   transition: filter 0.15s ease, transform 0.12s ease;
   font-family: inherit;
 }
@@ -2134,10 +2188,10 @@ body {
   }
 
   .hero-bestseller-card {
-    bottom: 6px;
-    left: 6px;
-    padding: 8px 11px;
-    min-width: 170px;
+    bottom: 8px;
+    right: 8px;
+    padding: 7px 12px;
+    font-size: 0.78rem;
   }
 
   .checkout-fields {
