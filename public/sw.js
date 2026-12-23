@@ -1,10 +1,10 @@
-const CACHE_NAME = 'tbc-wardha-v9';
+const CACHE_NAME = 'tbc-wardha-v11';
 
 const APP_SHELL = [
   '/',
   '/index.html',
-  '/styles.css?v=9',
-  '/app.js?v=9',
+  '/styles.css?v=11',
+  '/app.js?v=11',
   '/manifest.json',
   '/images/icon-192.png',
   '/images/icon-512.png',

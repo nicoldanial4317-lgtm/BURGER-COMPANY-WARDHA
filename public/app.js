@@ -397,14 +397,13 @@ function renderCategoryStrip() {
 
   for (const cat of state.menu.categories) {
     const { src, fallback } = resolveDishImage(null, cat);
-    const isHotCat = HOT_STEAM_CATEGORIES.has(cat.id);
     const card = document.createElement('button');
     card.type = 'button';
     card.className = `cat-3d-card${cat.id === state.activeCategoryId ? ' active' : ''}`;
     card.dataset.cat = cat.id;
     card.innerHTML = `
-      <div class="dish-3d-wrap${isHotCat ? ' is-hot-dish' : ''}">
-        <img src="${escapeHtml(src)}" data-fallback="${escapeHtml(fallback)}" alt="${escapeHtml(cat.name)}" class="dish-3d-img cat-3d-img" loading="lazy" />
+      <div class="dish-3d-wrap">
+        <img src="${escapeHtml(src)}" data-fallback="${escapeHtml(fallback)}" alt="${escapeHtml(cat.name)}" class="dish-3d-img cat-3d-img" loading="lazy" decoding="async" />
       </div>
       <div class="cat-3d-title">${escapeHtml(cat.name)}</div>
       <div class="cat-3d-count">${cat.items.length} items</div>
@@ -427,7 +426,7 @@ function renderCategoryPills() {
     btn.dataset.cat = cat.id;
     btn.innerHTML = `
       <span class="cat-pill-thumb-wrap">
-        <img src="${escapeHtml(src)}" data-fallback="${escapeHtml(fallback)}" alt="" class="cat-pill-icon" loading="lazy" />
+        <img src="${escapeHtml(src)}" data-fallback="${escapeHtml(fallback)}" alt="" class="cat-pill-icon" loading="lazy" decoding="async" />
       </span>
       <span class="cat-pill-label">${escapeHtml(cat.name)}</span>
     `;
@@ -469,21 +468,6 @@ function itemMatchesFilter(item) {
   return true;
 }
 
-const HOT_STEAM_CATEGORIES = new Set([
-  'veg-burgers',
-  'cheese-volcano',
-  'nonveg-burgers',
-  'crunchos',
-  'pizzas',
-  'fries',
-  'appetizers',
-  'fried-chicken',
-  'pastas',
-  'sandwiches',
-  'momos',
-  'hot-beverages'
-]);
-
 function renderMenuSections() {
   const container = el('menuSectionsContainer');
   container.innerHTML = '';
@@ -493,7 +477,6 @@ function renderMenuSections() {
     const visibleItems = cat.items.filter(itemMatchesFilter);
     if (visibleItems.length === 0) continue;
     totalVisible += visibleItems.length;
-    const isHotCategory = HOT_STEAM_CATEGORIES.has(cat.id);
 
     const section = document.createElement('section');
     section.className = 'menu-category-section';
@@ -511,7 +494,7 @@ function renderMenuSections() {
     const grid = document.createElement('div');
     grid.className = 'menu-items-grid';
 
-    visibleItems.forEach((item, idx) => {
+    visibleItems.forEach((item) => {
       const card = document.createElement('article');
       const tagLower = (item.tag || '').toLowerCase();
       const isHotTag = tagLower === 'bestseller' || tagLower === 'trending';
@@ -527,12 +510,11 @@ function renderMenuSections() {
           : item.tag;
 
       const { src, fallback } = resolveDishImage(item, cat);
-      const floatDelay = `${-((idx % 5) * 0.75).toFixed(2)}s`;
 
       card.innerHTML = `
         <div class="food-card-visual">
-          <div class="dish-3d-wrap${isHotCategory ? ' is-hot-dish' : ''}">
-            <img src="${escapeHtml(src)}" data-fallback="${escapeHtml(fallback)}" alt="${escapeHtml(item.name)}" class="dish-3d-img food-cutout-img" style="animation-delay:${floatDelay}" loading="lazy" />
+          <div class="dish-3d-wrap">
+            <img src="${escapeHtml(src)}" data-fallback="${escapeHtml(fallback)}" alt="${escapeHtml(item.name)}" class="dish-3d-img food-cutout-img" loading="lazy" decoding="async" />
           </div>
         </div>
         <div class="food-card-info">
@@ -550,18 +532,6 @@ function renderMenuSections() {
         </div>
       `;
       attachImageFallback(card.querySelector('.dish-3d-img'));
-
-      card.addEventListener('pointermove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-        const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-        card.style.setProperty('--rx', `${(-ny * 4.5).toFixed(2)}deg`);
-        card.style.setProperty('--ry', `${(nx * 5).toFixed(2)}deg`);
-      });
-      card.addEventListener('pointerleave', () => {
-        card.style.setProperty('--rx', '0deg');
-        card.style.setProperty('--ry', '0deg');
-      });
 
       card.addEventListener('click', () => openCustomizerSheet(item, cat));
       grid.appendChild(card);

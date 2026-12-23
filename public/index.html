@@ -10,7 +10,7 @@
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png" />
   <link rel="apple-touch-icon" href="/images/icon-192.png" />
-  <link rel="stylesheet" href="/styles.css?v=9" />
+  <link rel="stylesheet" href="/styles.css?v=11" />
 </head>
 <body class="tbc-body">
   <!-- STICKY GLASSMORPHIC NAVBAR -->
@@ -109,8 +109,8 @@
 
         <!-- Floating Background Garnish Particles -->
         <div class="hero-garnish-layer" aria-hidden="true">
-          <img src="/images/fries.png" onerror="this.onerror=null;this.src='/images/fries.svg';" alt="" class="hero-garnish garnish-fries-left" />
-          <img src="/images/fries.png" onerror="this.onerror=null;this.src='/images/fries.svg';" alt="" class="hero-garnish garnish-fries-right" />
+          <img src="/images/fries.png" onerror="this.onerror=null;this.src='/images/fries.svg';" alt="" class="hero-garnish garnish-fries-left" decoding="async" />
+          <img src="/images/fries.png" onerror="this.onerror=null;this.src='/images/fries.svg';" alt="" class="hero-garnish garnish-fries-right" decoding="async" />
           <span class="ember-dot ember-1"></span>
           <span class="ember-dot ember-2"></span>
           <span class="ember-dot ember-3"></span>
@@ -119,7 +119,7 @@
         </div>
 
         <!-- Main 3D Floating Burger PNG -->
-        <img src="/images/volcano-burger.png" onerror="this.onerror=null;this.src='/images/hero-burger.svg';" alt="3D Floating Texas Cheese Volcano Burger" class="hero-cutout-img" />
+        <img src="/images/volcano-burger.png" onerror="this.onerror=null;this.src='/images/hero-burger.svg';" alt="3D Floating Texas Cheese Volcano Burger" class="hero-cutout-img" loading="eager" decoding="async" />
 
         <!-- Bottom-Right Glassmorphic Cheese Volcano Badge -->
         <button type="button" class="hero-bestseller-card" id="heroBestSellerBtn">
@@ -199,7 +199,7 @@
       <div class="sheet-handle"></div>
       <div class="sheet-header">
         <div class="sheet-header-left">
-          <img id="sheetItemImage" src="/images/veg-burger.png" onerror="this.onerror=null;this.src='/images/veg-burger.svg';" alt="" class="sheet-thumb" />
+          <img id="sheetItemImage" src="/images/veg-burger.png" onerror="this.onerror=null;this.src='/images/veg-burger.svg';" alt="" class="sheet-thumb" loading="lazy" decoding="async" />
           <div>
             <div class="sheet-diet-row">
               <span id="sheetDietBadge" class="veg-indicator"></span>
@@ -299,6 +299,6 @@
 
   <div id="toast" class="tbc-toast hidden" role="status" aria-live="polite"></div>
 
-  <script type="module" src="/app.js?v=9"></script>
+  <script type="module" src="/app.js?v=11"></script>
 </body>
 </html>
