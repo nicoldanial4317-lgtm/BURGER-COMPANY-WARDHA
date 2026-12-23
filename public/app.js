@@ -150,6 +150,57 @@ function bindEvents() {
   el('openCartDrawerBtn').addEventListener('click', openCheckoutDrawer);
   el('closeCheckoutBtn').addEventListener('click', closeCheckoutDrawer);
 
+  if (el('headerCartBtn')) {
+    el('headerCartBtn').addEventListener('click', openCheckoutDrawer);
+  }
+  if (el('headerTrackOrderBtn')) {
+    el('headerTrackOrderBtn').addEventListener('click', openCheckoutDrawer);
+  }
+  if (el('headerOrderOnlineBtn')) {
+    el('headerOrderOnlineBtn').addEventListener('click', () => {
+      if (state.cart.length > 0) {
+        openCheckoutDrawer();
+      } else {
+        const catalog = el('menuCatalog');
+        if (catalog) catalog.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  }
+  if (el('headerSearchBtn')) {
+    el('headerSearchBtn').addEventListener('click', () => {
+      const catalog = el('menuCatalog');
+      if (catalog) catalog.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => el('menuSearchInput')?.focus(), 250);
+    });
+  }
+  if (el('heroWhatsappBtn')) {
+    el('heroWhatsappBtn').addEventListener('click', () => {
+      if (state.cart.length > 0 && state.guestName.trim() && (state.orderMode === 'takeaway' || state.tableNumber.trim())) {
+        sendOrderOnWhatsapp();
+      } else {
+        const phone = state.menu?.store?.whatsappPhone || '919366585338';
+        window.open(`https://wa.me/${phone}`, '_blank', 'noopener');
+      }
+    });
+  }
+  if (el('heroBestSellerBtn')) {
+    el('heroBestSellerBtn').addEventListener('click', () => {
+      const volcanoCat = state.menu?.categories?.find((c) => c.id === 'cheese-volcano');
+      const texasItem = volcanoCat?.items?.find((i) => i.id === 'texas-cheese-volcano');
+      if (volcanoCat && texasItem) {
+        openCustomizerSheet(texasItem, volcanoCat);
+      } else {
+        scrollToCategory('cheese-volcano');
+      }
+    });
+  }
+  document.querySelectorAll('[data-nav-cat]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      scrollToCategory(link.dataset.navCat);
+    });
+  });
+
   el('menuSearchInput').addEventListener('input', (e) => {
     state.searchQuery = e.target.value.trim().toLowerCase();
     renderMenuSections();
@@ -367,11 +418,18 @@ function renderCategoryPills() {
   nav.innerHTML = '';
 
   for (const cat of state.menu.categories) {
+    const { src, fallback } = resolveDishImage(null, cat);
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = `cat-nav-pill${cat.id === state.activeCategoryId ? ' active' : ''}`;
-    btn.textContent = cat.name;
     btn.dataset.cat = cat.id;
+    btn.innerHTML = `
+      <span class="cat-pill-thumb-wrap">
+        <img src="${escapeHtml(src)}" data-fallback="${escapeHtml(fallback)}" alt="" class="cat-pill-icon" loading="lazy" />
+      </span>
+      <span class="cat-pill-label">${escapeHtml(cat.name)}</span>
+    `;
+    attachImageFallback(btn.querySelector('.cat-pill-icon'));
     btn.addEventListener('click', () => scrollToCategory(cat.id));
     nav.appendChild(btn);
   }
@@ -406,6 +464,21 @@ function itemMatchesFilter(item) {
   return true;
 }
 
+const HOT_STEAM_CATEGORIES = new Set([
+  'veg-burgers',
+  'cheese-volcano',
+  'nonveg-burgers',
+  'crunchos',
+  'pizzas',
+  'fries',
+  'appetizers',
+  'fried-chicken',
+  'pastas',
+  'sandwiches',
+  'momos',
+  'hot-beverages'
+]);
+
 function renderMenuSections() {
   const container = el('menuSectionsContainer');
   container.innerHTML = '';
@@ -415,6 +488,7 @@ function renderMenuSections() {
     const visibleItems = cat.items.filter(itemMatchesFilter);
     if (visibleItems.length === 0) continue;
     totalVisible += visibleItems.length;
+    const isHotCategory = HOT_STEAM_CATEGORIES.has(cat.id);
 
     const section = document.createElement('section');
     section.className = 'menu-category-section';
@@ -432,7 +506,7 @@ function renderMenuSections() {
     const grid = document.createElement('div');
     grid.className = 'menu-items-grid';
 
-    for (const item of visibleItems) {
+    visibleItems.forEach((item, idx) => {
       const card = document.createElement('article');
       const tagLower = (item.tag || '').toLowerCase();
       const isHotTag = tagLower === 'bestseller' || tagLower === 'trending';
@@ -448,8 +522,14 @@ function renderMenuSections() {
           : item.tag;
 
       const { src, fallback } = resolveDishImage(item, cat);
+      const floatDelay = `${-((idx % 5) * 0.75).toFixed(2)}s`;
 
       card.innerHTML = `
+        <div class="food-card-visual">
+          <div class="dish-3d-wrap${isHotCategory ? ' is-hot-dish' : ''}">
+            <img src="${escapeHtml(src)}" data-fallback="${escapeHtml(fallback)}" alt="${escapeHtml(item.name)}" class="dish-3d-img food-cutout-img" style="animation-delay:${floatDelay}" loading="lazy" />
+          </div>
+        </div>
         <div class="food-card-info">
           <div class="food-card-meta">
             <span class="veg-indicator${item.veg ? '' : ' is-nonveg'}" title="${item.veg ? 'Veg' : 'Non-Veg'}" aria-label="${item.veg ? 'Vegetarian' : 'Non-Vegetarian'}"></span>
@@ -458,16 +538,10 @@ function renderMenuSections() {
           </div>
           <h4 class="food-name">${escapeHtml(item.name)}</h4>
           <p class="food-desc">${escapeHtml(item.description)}</p>
-          <div class="food-price-row">
+          <div class="food-card-bottom">
             <span class="food-price">${priceLabel}</span>
-            <span class="food-customizable-hint">Tap to customize</span>
+            <button type="button" class="food-add-pill">+ ADD</button>
           </div>
-        </div>
-        <div class="food-card-visual">
-          <div class="dish-3d-wrap">
-            <img src="${escapeHtml(src)}" data-fallback="${escapeHtml(fallback)}" alt="${escapeHtml(item.name)}" class="dish-3d-img food-cutout-img" loading="lazy" />
-          </div>
-          <button type="button" class="food-add-pill">+ ADD</button>
         </div>
       `;
       attachImageFallback(card.querySelector('.dish-3d-img'));
@@ -486,7 +560,7 @@ function renderMenuSections() {
 
       card.addEventListener('click', () => openCustomizerSheet(item, cat));
       grid.appendChild(card);
-    }
+    });
 
     section.appendChild(grid);
     container.appendChild(section);
@@ -745,12 +819,13 @@ function computeCartPricing() {
 
 function renderTableBadge() {
   const textEl = el('qrTableBadgeText');
+  if (!textEl) return;
   if (state.orderMode === 'takeaway') {
     textEl.textContent = 'Takeaway Order';
   } else if (state.tableNumber.trim()) {
     textEl.textContent = `Table ${state.tableNumber.trim()}`;
   } else {
-    textEl.textContent = 'Set Table / Takeaway';
+    textEl.textContent = 'Wardha • Shastri Chowk';
   }
 }
 
@@ -763,6 +838,8 @@ function renderCartState() {
     : (state.tableNumber.trim() ? `Table ${state.tableNumber.trim()}` : 'Dine-In');
   el('cartBarTotal').textContent = formatInr(grandTotalInr);
   el('stickyCartBar').classList.toggle('hidden', totalQty === 0);
+  const headerCount = el('headerCartCount');
+  if (headerCount) headerCount.textContent = String(totalQty);
 }
 
 function openCheckoutDrawer() {

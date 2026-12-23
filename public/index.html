@@ -3,73 +3,132 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#163a5f" />
+  <meta name="theme-color" content="#0b0e14" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>The Burger Company — Wardha | QR Menu &amp; Instant Order</title>
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="/images/icon-192.png" />
   <link rel="apple-touch-icon" href="/images/icon-192.png" />
-  <link rel="stylesheet" href="/styles.css?v=7" />
+  <link rel="stylesheet" href="/styles.css?v=8" />
 </head>
 <body class="tbc-body">
-  <!-- TOP STORE BAR -->
+  <!-- STICKY GLASSMORPHIC NAVBAR -->
   <header class="tbc-header">
     <div class="tbc-header-inner">
-      <div class="tbc-brand">
-        <div class="tbc-logo-badge" aria-hidden="true">TBC</div>
-        <div>
-          <div class="tbc-brand-name">The Burger Company</div>
-          <div class="tbc-brand-loc">Wardha · Shastri Chowk</div>
+      <a href="#heroStage" class="tbc-brand">
+        <div class="tbc-logo-badge" aria-hidden="true">
+          <span>THE<br />BURGER<br />CO.</span>
         </div>
-      </div>
+        <div class="tbc-brand-text">
+          <div class="tbc-brand-name">The Burger Company</div>
+        </div>
+      </a>
+
+      <nav class="header-nav-links" aria-label="Primary navigation">
+        <a href="#menuCatalog" class="header-nav-link">Menu</a>
+        <a href="#spotlightSection" class="header-nav-link">Deals &amp; Offers</a>
+        <a href="#cat-cheese-volcano" class="header-nav-link" data-nav-cat="cheese-volcano">Cheese Volcano Special</a>
+        <a href="#storeFooter" class="header-nav-link header-nav-loc">
+          Locations <small>(Wardha • Shastri Chowk)</small>
+        </a>
+        <button type="button" id="headerTrackOrderBtn" class="header-nav-link header-nav-btn">Track Order</button>
+      </nav>
 
       <div class="tbc-header-actions">
         <button type="button" id="qrTableBadge" class="table-badge-btn" title="Tap to change Table or Takeaway">
           <span class="pulse-dot"></span>
-          <span id="qrTableBadgeText">Set Table / Takeaway</span>
+          <span id="qrTableBadgeText">Wardha • Shastri Chowk</span>
+          <span aria-hidden="true">📍</span>
         </button>
+        <button type="button" id="headerSearchBtn" class="header-icon-btn" aria-label="Search menu" title="Search menu">🔍</button>
+        <button type="button" id="headerCartBtn" class="header-cart-btn" aria-label="Open cart">
+          <span aria-hidden="true">🛒</span>
+          <span>Cart</span>
+          <span id="headerCartCount" class="header-cart-count">0</span>
+        </button>
+        <button type="button" id="headerOrderOnlineBtn" class="tbc-btn tbc-btn-orange header-order-btn">Order Online</button>
         <button type="button" id="installPwaBtn" class="install-btn hidden">Install App</button>
       </div>
     </div>
   </header>
 
-  <!-- 3D FLOATING HERO -->
+  <!-- DARK CINEMATIC HERO + FLOATING 3D BURGER & SMOKEY STEAM -->
   <section class="tbc-hero" id="heroStage">
     <div class="tbc-hero-inner">
       <div class="hero-copy">
-        <span class="hero-eyebrow">QR TABLE ORDERING · WARDHA</span>
-        <h1>BIG BURGERS.<br /><span>ZERO WAIT.</span></h1>
-        <p class="hero-address">
-          N/S Sewagram Petroleum, Near Wardha Railway Station, Shastri Chowk, Wardha 442001
+        <span class="hero-eyebrow">🍔 QR TABLE ORDERING • WARDHA • SHASTRI CHOWK</span>
+        <h1>BIG BURGERS.<br /><span class="hero-headline-accent">ZERO WAIT.</span></h1>
+        <p class="hero-subtitle-lead">
+          Freshly Grilled, Molten Cheese &amp; Zero Compromise.
         </p>
-        <div class="hero-phones">
-          <a href="tel:+919366585338">📞 +91 93665 85338</a>
-          <span>·</span>
-          <a href="tel:+919322122502">📞 93221 22502</a>
-        </div>
+        <p class="hero-address">
+          Handcrafted signature stacks, overflowing cheese volcanoes, and crispy crunchos made fresh. Order online for instant table service or 20-minute hot pickup.
+        </p>
         <div class="hero-cta-row">
-          <a href="#menuCatalog" class="tbc-btn tbc-btn-yellow hero-explore-btn">Explore Menu ↓</a>
-          <span class="gst-note-pill">+5% GST · Kitchen &amp; WhatsApp</span>
+          <a href="#menuCatalog" class="tbc-btn tbc-btn-orange hero-explore-btn">Explore Menu →</a>
+          <button type="button" id="heroWhatsappBtn" class="tbc-btn tbc-btn-whatsapp-outline">
+            💬 Order on WhatsApp
+          </button>
+        </div>
+        <div class="hero-trust-row">
+          <span>⭐ 4.8 Rating (10k+ Reviews)</span>
+          <span class="trust-sep">•</span>
+          <span>⚡ 20-Min Hot Delivery</span>
+          <span class="trust-sep">•</span>
+          <span>🧀 100% Melted Cheese</span>
         </div>
       </div>
 
-      <div class="hero-3d-wrap" id="hero3dCard" aria-hidden="true">
-        <div class="hero-glow"></div>
-        <div class="floating-chip chip-top">🔥 Freshly Grilled</div>
-        <div class="floating-chip chip-bottom">🧀 Cheese Volcano</div>
-        <img src="/images/volcano-burger.png" onerror="this.onerror=null;this.src='/images/hero-burger.svg';" alt="3D Floating Signature Burger" class="hero-cutout-img" />
+      <div class="hero-3d-wrap" id="hero3dCard">
+        <div class="hero-glow" aria-hidden="true"></div>
+
+        <!-- Rising Smokey Steam Overlay -->
+        <div class="hero-steam" aria-hidden="true">
+          <span class="steam-puff puff-1"></span>
+          <span class="steam-puff puff-2"></span>
+          <span class="steam-puff puff-3"></span>
+          <span class="steam-puff puff-4"></span>
+        </div>
+
+        <!-- Floating Background Garnish Particles -->
+        <div class="hero-garnish-layer" aria-hidden="true">
+          <img src="/images/fries.png" onerror="this.onerror=null;this.src='/images/fries.svg';" alt="" class="hero-garnish garnish-fries-left" />
+          <img src="/images/fries.png" onerror="this.onerror=null;this.src='/images/fries.svg';" alt="" class="hero-garnish garnish-fries-right" />
+          <span class="ember-dot ember-1"></span>
+          <span class="ember-dot ember-2"></span>
+          <span class="ember-dot ember-3"></span>
+          <span class="ember-dot ember-4"></span>
+          <span class="ember-dot ember-5"></span>
+        </div>
+
+        <!-- Main 3D Floating Burger PNG -->
+        <img src="/images/volcano-burger.png" onerror="this.onerror=null;this.src='/images/hero-burger.svg';" alt="3D Floating Texas Cheese Volcano Burger" class="hero-cutout-img" />
+
+        <!-- Floating Best-Seller Glassmorphic Card -->
+        <button type="button" class="hero-bestseller-card" id="heroBestSellerBtn">
+          <div class="bestseller-kicker">🔥 Best Seller:</div>
+          <div class="bestseller-title">Texas Cheese Volcano</div>
+          <div class="bestseller-meta">
+            <span class="bestseller-price">₹159</span>
+            <span class="bestseller-rating">⭐ 4.9</span>
+          </div>
+        </button>
       </div>
     </div>
   </section>
 
-  <!-- STICKY SEARCH + VEG/NON-VEG FILTER + CATEGORY SCROLLER -->
+  <!-- STICKY CATEGORY PILL BAR + SEARCH + DIET FILTER -->
   <div class="menu-controls-sticky" id="menuCatalog">
     <div class="menu-controls-inner">
+      <div class="category-bar-shell">
+        <nav class="category-pills-scroll" id="categoryPillsNav" aria-label="Menu categories"></nav>
+      </div>
+
       <div class="search-filter-row">
         <div class="search-box">
           <span aria-hidden="true">🔍</span>
-          <input id="menuSearchInput" type="search" placeholder="Search burgers, pizzas, fries, shakes…" autocomplete="off" />
+          <input id="menuSearchInput" type="search" placeholder="Search burgers, cheese volcano, pizzas, fries, shakes…" autocomplete="off" />
         </div>
         <div class="diet-pills" role="group" aria-label="Dietary filter">
           <button type="button" class="diet-pill active" data-diet="all">All</button>
@@ -77,13 +136,11 @@
           <button type="button" class="diet-pill" data-diet="nonveg"><span class="nonveg-dot"></span> Non-Veg</button>
         </div>
       </div>
-
-      <nav class="category-pills-scroll" id="categoryPillsNav" aria-label="Menu categories"></nav>
     </div>
   </div>
 
   <!-- 3D CATEGORY SPOTLIGHT CAROUSEL -->
-  <section class="spotlight-section">
+  <section class="spotlight-section" id="spotlightSection">
     <div class="section-heading">
       <h2>Tap a Craving</h2>
       <span>3D Menu Categories</span>
@@ -95,7 +152,7 @@
   <main class="tbc-main" id="menuSectionsContainer"></main>
 
   <!-- STORE FOOTER -->
-  <footer class="tbc-footer">
+  <footer class="tbc-footer" id="storeFooter">
     <div class="tbc-footer-inner">
       <div>
         <strong>The Burger Company (Wardha)</strong>
@@ -120,7 +177,7 @@
         <span id="cartBarMode">Dine-In</span> · incl. 5% GST
       </div>
     </div>
-    <button type="button" class="tbc-btn tbc-btn-yellow cart-view-btn" id="openCartDrawerBtn">
+    <button type="button" class="tbc-btn tbc-btn-orange cart-view-btn" id="openCartDrawerBtn">
       View Cart →
     </button>
   </div>
@@ -152,7 +209,7 @@
           <span id="sheetQtyVal">1</span>
           <button type="button" class="qty-step-btn" id="sheetQtyInc">+</button>
         </div>
-        <button type="button" class="tbc-btn tbc-btn-yellow sheet-add-btn" id="sheetAddToCartBtn">
+        <button type="button" class="tbc-btn tbc-btn-orange sheet-add-btn" id="sheetAddToCartBtn">
           Add to Cart · <span id="sheetLivePrice">₹0</span>
         </button>
       </div>
@@ -219,7 +276,7 @@
       </div>
 
       <div class="drawer-footer" id="checkoutFooterActions">
-        <button type="button" class="tbc-btn tbc-btn-yellow full-width" id="placeServerOrderBtn">
+        <button type="button" class="tbc-btn tbc-btn-orange full-width" id="placeServerOrderBtn">
           Place Order (Save to Server &amp; Kitchen)
         </button>
         <button type="button" class="tbc-btn tbc-btn-whatsapp full-width" id="sendWhatsappOrderBtn">
@@ -231,6 +288,6 @@
 
   <div id="toast" class="tbc-toast hidden" role="status" aria-live="polite"></div>
 
-  <script type="module" src="/app.js?v=7"></script>
+  <script type="module" src="/app.js?v=8"></script>
 </body>
 </html>
