@@ -177,12 +177,12 @@ test('HTTP API flow: menu, create order, kitchen status transitions, and static 
     });
     assert.equal(wrongPinPatch.status, 401);
 
-    // 5. Kitchen status transition with valid default PIN (1234)
+    // 5. Kitchen status transition with valid default PIN (2525)
     const patchRes = await fetch(`${baseUrl}/api/orders/${encodeURIComponent(orderId)}/status`, {
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json',
-        'x-admin-pin': '1234'
+        'x-admin-pin': '2525'
       },
       body: JSON.stringify({ status: 'preparing' })
     });
@@ -195,7 +195,7 @@ test('HTTP API flow: menu, create order, kitchen status transitions, and static 
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json',
-        'x-admin-pin': '1234'
+        'x-admin-pin': '2525'
       },
       body: JSON.stringify({ status: 'burnt' })
     });
@@ -203,7 +203,7 @@ test('HTTP API flow: menu, create order, kitchen status transitions, and static 
 
     // 7. List orders includes created order when PIN provided
     const listRes = await fetch(`${baseUrl}/api/orders`, {
-      headers: { 'x-admin-pin': '1234' }
+      headers: { 'x-admin-pin': '2525' }
     });
     assert.equal(listRes.status, 200);
     const listData = await listRes.json();

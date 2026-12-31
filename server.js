@@ -28,7 +28,7 @@ async function loadEnvFile(envPath) {
 await loadEnvFile(path.join(__dirname, '.env'));
 
 const port = Number(process.env.PORT) || 3000;
-const adminPin = (process.env.ADMIN_PIN || '1234').trim();
+const adminPin = (process.env.ADMIN_PIN || '2525').trim();
 const squareConfig = getSquareConfig(process.env);
 const persistFilePath = path.join(__dirname, 'data', 'orders.json');
 

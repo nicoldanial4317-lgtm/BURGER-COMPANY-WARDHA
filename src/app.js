@@ -30,7 +30,7 @@ export async function createApp({
   publicDir = DEFAULT_PUBLIC_DIR,
   squareConfig = getSquareConfig(),
   squareSubmitter = submitOrderToSquare,
-  adminPin = (process.env.ADMIN_PIN || '1234').trim()
+  adminPin = (process.env.ADMIN_PIN || '2525').trim()
 } = {}) {
   const store = new OrderStore({ persistFilePath });
   await store.init();
